@@ -231,41 +231,25 @@ h2 .hl{color:var(--blue-bright)}
 .modules{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .quest{margin-top:30px}
 .quest-head{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-bottom:10px;
+  text-align:center;font-size:14.5px;font-weight:700;color:var(--muted);
+  line-height:1.45;max-width:460px;margin:0 auto 18px;text-wrap:balance;
 }
-.quest-head p{font-size:14px;font-weight:700;color:var(--muted);line-height:1.35}
-.quest-count{
-  flex:0 0 auto;font-size:13px;font-weight:900;color:#BFD8FF;
-  background:var(--blue-soft);border:1px solid rgba(46,124,246,.45);
-  padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums;
-}
-.quest-track{
-  height:8px;border-radius:99px;margin-bottom:16px;
-  background:rgba(255,255,255,.07);border:1px solid var(--line);
-  overflow:hidden;
-}
-.quest-fill{
-  height:100%;width:0;border-radius:99px;
-  background:linear-gradient(90deg,var(--blue),var(--blue-bright));
-  box-shadow:0 0 14px rgba(46,124,246,.8);
-  transition:width .45s ease;
-}
-.quest-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quest-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
 .quest-card{
   position:relative;text-align:left;width:100%;
   display:flex;flex-direction:column;
   background:linear-gradient(160deg,var(--card2),var(--card));
   border:1.5px solid var(--line);border-radius:18px;
-  padding:11px 12px 10px;min-height:112px;
-  transition:border-color .25s ease,background .25s ease,transform .15s ease;
+  padding:12px 13px 11px;min-height:118px;margin-bottom:10px;
+  transition:border-color .25s ease,background .25s ease,box-shadow .25s ease,transform .15s ease;
 }
 .quest-card:active{transform:scale(.97)}
 .quest-card.open{
-  grid-column:1/-1;border-color:rgba(46,124,246,.65);
+  border-color:var(--blue-bright);
   background:linear-gradient(160deg,#0D1E42,var(--card));
+  box-shadow:0 0 0 1px rgba(46,124,246,.55),0 14px 32px rgba(2,89,222,.35);
 }
-.quest-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.quest-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
 .quest-seal{
   width:29px;height:29px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
@@ -280,30 +264,70 @@ h2 .hl{color:var(--blue-bright)}
 }
 .quest-ico{color:var(--muted2);display:flex;transition:color .35s ease}
 .quest-card.lit .quest-ico{color:var(--blue-bright)}
-.quest-title{display:block;font-size:14px;font-weight:800;line-height:1.28}
+.quest-title{display:block;font-size:14px;font-weight:800;line-height:1.3}
 .quest-result{
-  margin-top:auto;padding-top:6px;
+  margin-top:auto;padding-top:7px;max-width:calc(100% - 28px);
   display:flex;align-items:center;gap:5px;
   color:#5EEAB5;font-size:11.5px;font-weight:800;line-height:1.25;
 }
 .quest-result svg{flex:0 0 auto}
-.quest-detail{
-  display:block;
-  margin-top:11px;padding-top:11px;
-  border-top:1px dashed rgba(143,190,255,.3);
-  color:var(--muted);font-size:14.5px;line-height:1.5;
+.quest-chevron{
+  position:absolute;right:10px;bottom:10px;
+  width:23px;height:23px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(255,255,255,.18);color:var(--muted2);
+  background:rgba(255,255,255,.04);
+  transition:transform .32s ease,color .25s ease,border-color .25s ease,background .25s ease;
 }
-.quest-detail[hidden]{display:none}
-.quest-seen{
-  position:absolute;top:-8px;right:-6px;
-  width:22px;height:22px;border-radius:50%;
-  background:var(--green);color:#04150C;
-  display:none;align-items:center;justify-content:center;
-  box-shadow:0 6px 14px rgba(22,199,132,.45);
+.quest-card.open .quest-chevron{
+  transform:rotate(180deg);color:#fff;border-color:var(--blue-bright);background:var(--blue);
 }
-.quest-card.seen .quest-seen{display:flex}
-.quest-card.seen{border-color:rgba(22,199,132,.45)}
-.quest-card.open.seen{border-color:rgba(46,124,246,.65)}
+.quest-panel{
+  grid-column:1/-1;display:grid;grid-template-rows:0fr;
+  visibility:hidden;
+  transition:grid-template-rows .38s cubic-bezier(.32,.72,.24,1),visibility 0s linear .38s;
+}
+.quest-panel.open{
+  grid-template-rows:1fr;visibility:visible;
+  transition:grid-template-rows .38s cubic-bezier(.32,.72,.24,1),visibility 0s;
+}
+.quest-panel-clip{overflow:hidden;min-height:0}
+.quest-panel-box{
+  margin-bottom:10px;padding:16px 18px;
+  background:linear-gradient(160deg,#0D1E42,var(--card) 82%);
+  border:1.5px solid rgba(46,124,246,.55);border-radius:18px;
+  box-shadow:0 16px 36px rgba(2,89,222,.28);
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .3s ease .05s,transform .3s ease .05s;
+}
+.quest-panel.open .quest-panel-box{opacity:1;transform:none}
+.quest-panel-kicker{
+  color:var(--blue-bright);font-size:11px;font-weight:900;
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px;
+}
+.quest-panel-text{color:#DCE9FF;font-size:15px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){
+  .quest-panel,.quest-panel-box,.quest-chevron{transition:none}
+}
+.learn{border-bottom:none;padding-bottom:38px}
+.fusion-bridge{
+  position:relative;max-width:640px;margin:44px auto 0;text-align:center;
+  background:linear-gradient(165deg,#0D1E42,var(--card) 78%);
+  border:1px solid rgba(46,124,246,.5);border-radius:22px;
+  padding:30px 24px 24px;
+  box-shadow:0 22px 48px rgba(2,89,222,.28);
+}
+.bridge-arrow{
+  position:absolute;top:-19px;left:50%;transform:translateX(-50%);
+  width:38px;height:38px;border-radius:50%;
+  background:var(--blue);border:2px solid var(--blue-bright);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 6px rgba(2,89,222,.16),0 12px 26px rgba(2,89,222,.55);
+}
+.bridge-kicker{color:var(--blue-bright);font-size:11.5px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px}
+.bridge-q{font-size:clamp(22px,5.6vw,28px);font-weight:900;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.bridge-a{color:var(--muted);font-size:16px;margin-top:8px;text-wrap:balance}
+.bridge-a b{color:#fff}
 
 .expert-card{
   margin-top:32px;
@@ -334,39 +358,40 @@ h2 .hl{color:var(--blue-bright)}
   background:
     radial-gradient(560px 380px at 50% 120px,rgba(2,89,222,.2),transparent 70%),
     linear-gradient(180deg,#070D1C,var(--bg) 420px);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding-top:42px;
 }
 .tpl-track{
-  display:flex;gap:18px;
-  margin-top:34px;padding:8px 20px 14px;
+  display:flex;gap:28px;
+  margin-top:34px;padding:10px 28px 20px;
   overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;
-  scroll-padding-inline:20px;
+  scroll-padding-inline:28px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
 .tpl-track::-webkit-scrollbar{display:none}
-.tpl-card{flex:0 0 auto;width:min(228px,62vw);scroll-snap-align:center;text-align:center}
+.tpl-card{flex:0 0 auto;width:min(222px,60vw);scroll-snap-align:center;text-align:center}
 .phone{
   position:relative;
-  background:linear-gradient(165deg,#1B2438,#05080F 55%);
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:38px;padding:9px;
-  box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 0 1px rgba(2,89,222,.18),0 18px 44px rgba(2,89,222,.22);
+  background:linear-gradient(165deg,#151E33,#0A101F 60%);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:12px;
+  box-shadow:0 18px 38px rgba(0,0,0,.42),0 10px 28px rgba(2,89,222,.14);
 }
 .phone::before{
-  content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);
-  width:9px;height:9px;border-radius:50%;background:rgba(5,8,15,.85);z-index:2;
+  content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);
+  width:7px;height:7px;border-radius:50%;background:rgba(5,8,15,.85);z-index:2;
   box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);
 }
 .phone img{
   width:100%;height:auto;aspect-ratio:540/1141;object-fit:cover;object-position:top;
-  border-radius:30px;
+  border-radius:12px;
 }
-.tpl-card figcaption{margin-top:14px}
+.tpl-card figcaption{margin-top:16px}
 .tpl-card .tpl-name{display:block;font-size:17px;font-weight:900}
 .tpl-card .tpl-brand{display:block;color:var(--muted2);font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
 .phone-locked{
-  aspect-ratio:540/1141;border-radius:30px;
+  aspect-ratio:540/1141;border-radius:12px;
   background:
     radial-gradient(240px 200px at 50% 30%,rgba(2,89,222,.4),transparent 72%),
     linear-gradient(170deg,#0D1E42,#060F2B 70%);
@@ -406,9 +431,9 @@ h2 .hl{color:var(--blue-bright)}
     linear-gradient(180deg,#070D1C,var(--bg) 440px);
   border-bottom:1px solid var(--line);
 }
-.app-card{width:min(252px,70vw)}
+.app-card{width:min(246px,68vw)}
 .app-screen{
-  aspect-ratio:540/1141;border-radius:30px;
+  aspect-ratio:540/1141;border-radius:12px;
   background:
     radial-gradient(260px 200px at 85% -30px,rgba(2,89,222,.35),transparent 72%),
     linear-gradient(180deg,#090E1A,#05080F 300px);
@@ -993,44 +1018,6 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   transition:transform .15s ease,filter .15s ease;
 }
 .scroll-cta a:active{transform:scale(.96)}
-.niche-picker{margin-top:34px}
-.niche-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.niche-btn{
-  min-height:60px;padding:12px 8px;border-radius:16px;
-  background:var(--card);border:1.5px solid var(--line);color:var(--muted);
-  font-size:15px;font-weight:900;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-.niche-btn:active{transform:scale(.96)}
-.niche-btn.active{
-  background:var(--blue);border-color:var(--blue-bright);color:#fff;
-  box-shadow:0 12px 30px rgba(2,89,222,.5);
-}
-.niche-panel{
-  margin-top:14px;border:1px solid rgba(46,124,246,.35);border-radius:20px;
-  background:linear-gradient(165deg,#0D1830,var(--card));
-  padding:20px;text-align:left;overflow:hidden;position:relative;
-}
-.niche-panel.swap{animation:panelSwap .35s ease}
-@keyframes panelSwap{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
-.niche-panel .browser-bar{display:flex;align-items:center;gap:6px;margin-bottom:18px}
-.niche-panel .browser-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
-.niche-panel .browser-bar span{color:var(--muted2);font-size:12.5px;font-weight:700;margin-left:8px}
-.niche-panel .niche-kicker{color:var(--muted);font-size:13.5px;font-weight:700;margin-bottom:6px}
-.niche-panel h3{font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-.niche-panel h3 .accent{color:var(--niche-accent,#2E7CF6)}
-.niche-sections{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.niche-sections span{
-  border:1px solid var(--line);background:rgba(255,255,255,.04);
-  color:#D7DEEA;font-size:13px;font-weight:700;
-  padding:7px 12px;border-radius:999px;
-}
-.niche-cta{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--niche-accent,#2E7CF6);color:#0A0F1A;
-  font-size:14.5px;font-weight:900;padding:12px 20px;border-radius:999px;
-}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
 .btn:active{transform:scale(.97)}
@@ -1050,9 +1037,9 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   .guarantee-visual .seal-img{width:172px}
   .guarantee-visual .mascot-garantia{width:152px}
   .pain-grid{grid-template-columns:repeat(3,1fr)}
-  .quest-grid{grid-template-columns:repeat(4,1fr);gap:12px}
-  .quest-card{min-height:136px;padding:15px}
-  .quest-card.open{grid-column:span 2}
+  .quest-grid{grid-template-columns:repeat(4,1fr);column-gap:12px}
+  .quest-card{min-height:140px;padding:15px;margin-bottom:12px}
+  .quest-panel-box{margin-bottom:12px;padding:18px 22px}
   .quest-title{font-size:15.5px}
   .tpl-track{padding-inline:max(20px,calc((100% - 1040px)/2));scroll-padding-inline:max(20px,calc((100% - 1040px)/2))}
   .tpl-card{width:248px}
@@ -1165,107 +1152,76 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   </div>
 </section>
 
-<section class="modules">
+<section class="modules learn">
   <div class="wrap">
     <h2 class="center">O que você <span class="hl">aprende</span></h2>
-    <p class="lead center">Do zero absoluto até a manutenção mensal que paga todo mês.</p>
-
-    <div class="niche-picker">
-      <p class="section-label">Os nichos</p>
-      <p class="lead center" style="margin-bottom:18px">Toque num nicho e veja o site que você constrói nele.</p>
-      <div class="niche-buttons" role="tablist" aria-label="Escolha um nicho">
-        <button class="niche-btn active" type="button" role="tab" aria-selected="true" data-niche="academia">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>
-          Academia
-        </button>
-        <button class="niche-btn" type="button" role="tab" aria-selected="false" data-niche="clinica">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1.2 5.5 3.5C14 6.2 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.4-9.5 9-9.5 9z"/></svg>
-          Clínica
-        </button>
-        <button class="niche-btn" type="button" role="tab" aria-selected="false" data-niche="construtora">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M4 21h16M9 21v-6h6v6"/></svg>
-          Construtora
-        </button>
-      </div>
-      <div class="niche-panel" id="nichePanel" aria-live="polite" style="--niche-accent:#B8E62E">
-        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span id="nicheSiteLabel">Site da academia</span></div>
-        <p class="niche-kicker" id="nicheKicker">Você constrói um site completo de academia:</p>
-        <h3 id="nicheHeadline">Treine como <span class="accent">atleta</span></h3>
-        <div class="niche-sections" id="nicheSections">
-          <span>Modalidades</span><span>Nossa estrutura</span><span>Planos</span>
-        </div>
-        <span class="niche-cta" id="nicheCta">Começar agora
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </span>
-      </div>
-    </div>
+    <p class="lead center">Você aprende o método pra criar <b style="color:#fff">qualquer site premium</b> com o Muse, do zero absoluto até a manutenção mensal que paga todo mês. Aprende uma vez, repete pra qualquer nicho.</p>
 
     <div class="quest" id="quest">
-      <div class="quest-head">
-        <p>8 fases, do zero ao cliente pagando.<br>Toque numa fase pra abrir.</p>
-        <span class="quest-count" id="questCount" aria-live="polite">0/8 fases</span>
-      </div>
-      <div class="quest-track" aria-hidden="true"><div class="quest-fill" id="questFill"></div></div>
+      <p class="quest-head">8 fases, do zero ao cliente pagando. Toque numa fase pra ver o que você faz nela.</p>
       <div class="quest-grid">
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-1">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="Você cria sua conta do zero, do jeito certo, sem pagar ferramenta pra começar.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">1</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5 1.5 0 2.9.4 4 1.2M18 14v6M15 17h6"/></svg></span></span>
           <span class="quest-title">Conta nova do zero</span>
           <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Conta pronta pra criar</span>
-          <span class="quest-detail" id="quest-detail-1" hidden>Você cria sua conta do zero, do jeito certo, sem pagar ferramenta pra começar.</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-2">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="Você pede no chat e o Muse constrói: menu, headline, botão e seções com cara de agência.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">2</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8.5h18M8.5 21h7M12 17v4"/></svg></span></span>
           <span class="quest-title">Seu primeiro site premium</span>
           <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Site nível agência</span>
-          <span class="quest-detail" id="quest-detail-2" hidden>Você pede no chat e o Muse constrói: menu, headline, botão e seções com cara de agência.</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-3">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="Cor, fonte e visual combinando com o negócio, pra o site parecer feito sob medida.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">3</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.2" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg></span></span>
           <span class="quest-title">Branding rápido do negócio</span>
           <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Identidade pronta</span>
-          <span class="quest-detail" id="quest-detail-3" hidden>Cor, fonte e visual combinando com o negócio, pra o site parecer feito sob medida.</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-4">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="O site sai do chat e entra no ar de verdade, com o domínio no nome do cliente.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">4</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg></span></span>
           <span class="quest-title">Publicar e conectar o domínio</span>
           <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Domínio do cliente</span>
-          <span class="quest-detail" id="quest-detail-4" hidden>O site sai do chat e entra no ar de verdade, com o domínio no nome do cliente.</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-5">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="O mesmo passo a passo serve pra academia, clínica, loja ou prestador de serviço. Você aprende uma vez e aplica em qualquer cliente.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">5</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span></span>
-          <span class="quest-title">Academia, clínica e construtora na prática</span>
-          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>3 nichos completos</span>
-          <span class="quest-detail" id="quest-detail-5" hidden>Três sites completos, um de cada nicho, pra você repetir o processo com qualquer cliente.</span>
+          <span class="quest-title">Repita pra qualquer nicho</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Método reaplicável</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-6">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="Onde achar negócio local sem site e como abordar pelo WhatsApp sem parecer spam.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">6</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span></span>
           <span class="quest-title">Captação e abordagem de clientes</span>
           <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cliente na conversa</span>
-          <span class="quest-detail" id="quest-detail-6" hidden>Onde achar negócio local sem site e como abordar pelo WhatsApp sem parecer spam.</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-7">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="Quanto cobrar por tipo de site e como apresentar o preço pra fechar sem desconto.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">7</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3H5a2 2 0 0 0-2 2v7.6a2 2 0 0 0 .6 1.4l8 8a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8l-8-8A2 2 0 0 0 12.6 3z"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></span></span>
           <span class="quest-title">Precificação e fechamento</span>
           <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Proposta fechada</span>
-          <span class="quest-detail" id="quest-detail-7" hidden>Quanto cobrar por tipo de site e como apresentar o preço pra fechar sem desconto.</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
-        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-8">
-          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="questPanel" data-detail="Você cuida do site do cliente e cobra a mensalidade. É a fase que paga todo mês.">
           <span class="quest-top"><span class="quest-seal" aria-hidden="true">8</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6M20.5 3.5v5h-5"/></svg></span></span>
           <span class="quest-title">Manutenção mensal recorrente</span>
           <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mensalidade ativa</span>
-          <span class="quest-detail" id="quest-detail-8" hidden>Você cuida do site do cliente e cobra a mensalidade. É a fase que paga todo mês.</span>
+        <span class="quest-chevron" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button>
+        <div class="quest-panel" id="questPanel" role="region" aria-live="polite">
+          <div class="quest-panel-clip"><div class="quest-panel-box">
+            <p class="quest-panel-kicker" id="questPanelKicker"></p>
+            <p class="quest-panel-text" id="questPanelText"></p>
+          </div></div>
+        </div>
       </div>
     </div>
-    <div class="scroll-cta"><a href="#planos">Ver os planos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></a></div>
+    <div class="fusion-bridge">
+      <span class="bridge-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></span>
+      <p class="bridge-kicker">E tem o atalho</p>
+      <p class="bridge-q">Não quer começar do zero?</p>
+      <p class="bridge-a">Os <b>10 templates</b> já vêm prontos. Você só troca <b>cor, logo e textos</b> e vende.</p>
+    </div>
   </div>
 </section>
 
@@ -1273,7 +1229,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   <div class="wrap">
     <p class="section-label">Os templates</p>
     <h2 class="center"><span class="hl">10 templates premium</span> prontos pra vender</h2>
-    <p class="lead center">A estrutura de cada nicho já vem pronta. Você só troca cor, logo e textos pelo comando, adapta pro cliente e entrega. Nada de começar do zero.</p>
+    <p class="lead center">Cada um já vem com estrutura, seções e botão de WhatsApp no lugar. É adaptar pro cliente pelo comando e entregar.</p>
   </div>
   <div class="tpl-track" id="tplTrack" aria-label="Templates de nicho inclusos no Premium">
     <figure class="tpl-card">
@@ -1528,7 +1484,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       <img class="expert-photo" src="data:image/webp;base64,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" alt="Foto de Diego Rocha, criador do WebMuse" width="128" height="128">
       <h3>Diego Rocha</h3>
       <p class="role">Marketing e web design</p>
-      <p>São <b>mais de 10 anos de Photoshop</b>, marketing e web design, criando sites premium para clientes. No WebMuse, Diego ensina você a usar o Muse para criar, publicar e vender sites com esse mesmo padrão visual, do pedido no chat até a entrega cobrada.</p>
+      <p>São <b>mais de 10 anos</b> criando design e sites premium pra clientes reais. No WebMuse eu te mostro como usar o Muse pra entregar esse mesmo padrão, sem programar, e cobrar por isso.</p>
     </div>
   </div>
 </section>
@@ -2191,93 +2147,94 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   window.addEventListener("resize", updateProgress);
   updateProgress();
 
-  /* Seletor de nichos */
-  var NICHES = {
-    academia: {
-      siteLabel: "Site da academia",
-      kicker: "Você constrói um site completo de academia:",
-      headlinePre: "Treine como ", headlineAccent: "atleta", headlinePost: "",
-      sections: ["Modalidades", "Nossa estrutura", "Planos"],
-      cta: "Começar agora", accent: "#B8E62E"
-    },
-    clinica: {
-      siteLabel: "Site da clínica",
-      kicker: "Você constrói um site completo de clínica:",
-      headlinePre: "Cuidado ", headlineAccent: "que acolhe", headlinePost: "",
-      sections: ["Especialidades", "Atendimento", "Agendamento"],
-      cta: "Agendar consulta", accent: "#2ED3A6"
-    },
-    construtora: {
-      siteLabel: "Site da construtora",
-      kicker: "Você constrói um site completo de construtora:",
-      headlinePre: "Construímos o seu próximo ", headlineAccent: "endereço", headlinePost: "",
-      sections: ["Empreendimentos", "Diferenciais", "Contato"],
-      cta: "Conheça os projetos", accent: "#E8B84B"
-    }
-  };
-  var nichePanel = document.getElementById("nichePanel");
-  var nicheArrow = ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
-  document.querySelectorAll(".niche-btn").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var data = NICHES[btn.getAttribute("data-niche")];
-      if(!data) return;
-      document.querySelectorAll(".niche-btn").forEach(function(b){
-        b.classList.toggle("active", b === btn);
-        b.setAttribute("aria-selected", b === btn ? "true" : "false");
-      });
-      nichePanel.style.setProperty("--niche-accent", data.accent);
-      document.getElementById("nicheSiteLabel").textContent = data.siteLabel;
-      document.getElementById("nicheKicker").textContent = data.kicker;
-      document.getElementById("nicheHeadline").innerHTML =
-        data.headlinePre + '<span class="accent">' + data.headlineAccent + "</span>" + data.headlinePost;
-      document.getElementById("nicheSections").innerHTML =
-        data.sections.map(function(s){ return "<span>" + s + "</span>"; }).join("");
-      document.getElementById("nicheCta").innerHTML = data.cta + nicheArrow;
-      if(!reducedMotion){
-        nichePanel.classList.remove("swap");
-        void nichePanel.offsetWidth;
-        nichePanel.classList.add("swap");
-      }
-    });
-  });
-
-  /* Trilha de fases: selos acendem em sequência, toque abre o detalhe */
+  /* 8 fases: selos acendem em sequência; toque abre o detalhe num painel
+     de largura total logo abaixo da linha do card (cards não mudam de lugar) */
   var questCards = Array.prototype.slice.call(document.querySelectorAll(".quest-card"));
-  var questFill = document.getElementById("questFill");
-  var questCount = document.getElementById("questCount");
-  var questLit = 0;
-  function lightQuestCard(card){
-    if(card.classList.contains("lit")) return;
-    card.classList.add("lit");
-    questLit++;
-    questFill.style.width = (questLit / questCards.length * 100) + "%";
-    questCount.textContent = questLit + "/" + questCards.length + " fases";
-  }
+  var questGrid = document.querySelector(".quest-grid");
+  var questPanel = document.getElementById("questPanel");
+  var questKicker = document.getElementById("questPanelKicker");
+  var questText = document.getElementById("questPanelText");
+  var questOpenCard = null;
+  var questTimer = null;
+  function lightQuestCard(card){ card.classList.add("lit"); }
   function lightAllQuest(){
     questCards.forEach(function(card, i){
-      if(reducedMotion){
-        lightQuestCard(card);
-      }else{
-        window.setTimeout(function(){ lightQuestCard(card); }, i * 130);
-      }
+      if(reducedMotion){ lightQuestCard(card); }
+      else{ window.setTimeout(function(){ lightQuestCard(card); }, i * 130); }
     });
+  }
+  function questColumns(){
+    return window.getComputedStyle(questGrid).gridTemplateColumns.split(" ").length;
+  }
+  function placeQuestPanel(card){
+    var i = questCards.indexOf(card);
+    var cols = questColumns();
+    var rowEnd = Math.min(Math.floor(i / cols) * cols + cols - 1, questCards.length - 1);
+    var anchor = questCards[rowEnd];
+    if(anchor.nextSibling !== questPanel){
+      questGrid.insertBefore(questPanel, anchor.nextSibling);
+    }
+  }
+  function fillQuestPanel(card){
+    var i = questCards.indexOf(card);
+    questKicker.textContent = "Fase " + (i + 1) + " · " + card.querySelector(".quest-title").textContent;
+    questText.textContent = card.getAttribute("data-detail");
+  }
+  function closeQuestPanel(){
+    questPanel.classList.remove("open");
+    questCards.forEach(function(c){
+      c.classList.remove("open");
+      c.setAttribute("aria-expanded", "false");
+    });
+    questOpenCard = null;
+  }
+  function openQuestPanel(card){
+    placeQuestPanel(card);
+    fillQuestPanel(card);
+    questCards.forEach(function(c){
+      var active = c === card;
+      c.classList.toggle("open", active);
+      c.setAttribute("aria-expanded", active ? "true" : "false");
+    });
+    questOpenCard = card;
+    /* força reflow pra transição rodar mesmo após mover o painel no DOM */
+    void questPanel.offsetHeight;
+    window.requestAnimationFrame(function(){ questPanel.classList.add("open"); });
   }
   questCards.forEach(function(card){
     card.addEventListener("click", function(){
-      var wasOpen = card.classList.contains("open");
-      questCards.forEach(function(c){
-        c.classList.remove("open");
-        c.setAttribute("aria-expanded", "false");
-        c.querySelector(".quest-detail").hidden = true;
-      });
       lightQuestCard(card);
-      card.classList.add("seen");
-      if(!wasOpen){
-        card.classList.add("open");
-        card.setAttribute("aria-expanded", "true");
-        card.querySelector(".quest-detail").hidden = false;
+      if(questTimer){ window.clearTimeout(questTimer); questTimer = null; }
+      if(questOpenCard === card){ closeQuestPanel(); return; }
+      if(questOpenCard){
+        var sameRow = Math.floor(questCards.indexOf(questOpenCard) / questColumns()) ===
+                      Math.floor(questCards.indexOf(card) / questColumns());
+        if(sameRow){
+          /* mesma linha: painel já está no lugar, só troca o conteúdo */
+          fillQuestPanel(card);
+          questCards.forEach(function(c){
+            var active = c === card;
+            c.classList.toggle("open", active);
+            c.setAttribute("aria-expanded", active ? "true" : "false");
+          });
+          questOpenCard = card;
+          return;
+        }
+        /* outra linha: fecha suave e abre na linha nova, sem pulo */
+        closeQuestPanel();
+        questTimer = window.setTimeout(function(){ openQuestPanel(card); }, reducedMotion ? 0 : 300);
+        return;
       }
+      openQuestPanel(card);
     });
+  });
+  var questResizeTimer = null;
+  window.addEventListener("resize", function(){
+    if(!questOpenCard) return;
+    window.clearTimeout(questResizeTimer);
+    questResizeTimer = window.setTimeout(function(){
+      if(questOpenCard) placeQuestPanel(questOpenCard);
+    }, 150);
   });
   if("IntersectionObserver" in window){
     var questObserver = new IntersectionObserver(function(entries){
@@ -2334,7 +2291,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   if("IntersectionObserver" in window && !reducedMotion){
     /* Surgimento suave das seções */
     var revealEls = document.querySelectorAll(
-      ".pain-card, .step, .bonus, .plan, .faq-item, .expert-card, .niche-picker"
+      ".pain-card, .step, .bonus, .plan, .faq-item, .expert-card"
     );
     revealEls.forEach(function(el){
       var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
