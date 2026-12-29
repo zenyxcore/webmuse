@@ -1198,13 +1198,10 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 .feedbacks{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .feedback-track{gap:20px;padding:10px 2px 20px;scroll-padding-inline:2px}
 .feedback-card{width:min(290px,82vw);text-align:left}
-.feedback-link{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);transition:border-color .2s ease}
-.feedback-link:hover{border-color:var(--blue-bright)}
-.feedback-link:focus-visible{outline:3px solid var(--blue-bright);outline-offset:4px}
-.feedback-link img{width:100%;height:auto}
+.feedback-image{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.feedback-image img{width:100%;height:auto;pointer-events:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .feedback-card figcaption{margin-top:12px}
 .feedback-name{display:block;font-size:16px;font-weight:800}
-.feedback-open{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 @media(min-width:900px){.feedback-card{width:calc((100% - 60px)/4)}}
 
 </style>
@@ -1696,28 +1693,28 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     <p class="lead">Veja o que os alunos compartilharam sobre seus primeiros projetos.</p>
     <div class="tpl-track feedback-track" id="feedbackTrack" role="region" aria-label="Conversas dos alunos" tabindex="0">
       <figure class="tpl-card feedback-card">
-        <a class="feedback-link" href="assets/feedbacks/alessandra-monte.webp" target="_blank" rel="noopener" aria-label="Ampliar conversa de Alessandra Monte (abre em nova aba)">
-          <img src="assets/feedbacks/alessandra-monte.webp" width="1024" height="1792" alt="Print da conversa de Alessandra Monte sobre sua experiência com o WebMuse" loading="lazy" decoding="async">
-        </a>
-        <figcaption><span class="feedback-name">Alessandra Monte</span><span class="feedback-open">Toque no print para ampliar</span></figcaption>
+        <div class="feedback-image">
+          <img src="assets/feedbacks/alessandra-monte.webp" width="1024" height="1792" alt="Print da conversa de Alessandra Monte sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
+        </div>
+        <figcaption><span class="feedback-name">Alessandra Monte</span></figcaption>
       </figure>
       <figure class="tpl-card feedback-card">
-        <a class="feedback-link" href="assets/feedbacks/carlos-alcantara.webp" target="_blank" rel="noopener" aria-label="Ampliar conversa de Carlos Alcântara (abre em nova aba)">
-          <img src="assets/feedbacks/carlos-alcantara.webp" width="1024" height="1792" alt="Print da conversa de Carlos Alcântara sobre sua experiência com o WebMuse" loading="lazy" decoding="async">
-        </a>
-        <figcaption><span class="feedback-name">Carlos Alcântara</span><span class="feedback-open">Toque no print para ampliar</span></figcaption>
+        <div class="feedback-image">
+          <img src="assets/feedbacks/carlos-alcantara.webp" width="1024" height="1792" alt="Print da conversa de Carlos Alcântara sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
+        </div>
+        <figcaption><span class="feedback-name">Carlos Alcântara</span></figcaption>
       </figure>
       <figure class="tpl-card feedback-card">
-        <a class="feedback-link" href="assets/feedbacks/matheus-souza.webp" target="_blank" rel="noopener" aria-label="Ampliar conversa de Matheus Souza (abre em nova aba)">
-          <img src="assets/feedbacks/matheus-souza.webp" width="1024" height="1792" alt="Print da conversa de Matheus Souza sobre sua experiência com o WebMuse" loading="lazy" decoding="async">
-        </a>
-        <figcaption><span class="feedback-name">Matheus Souza</span><span class="feedback-open">Toque no print para ampliar</span></figcaption>
+        <div class="feedback-image">
+          <img src="assets/feedbacks/matheus-souza.webp" width="1024" height="1792" alt="Print da conversa de Matheus Souza sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
+        </div>
+        <figcaption><span class="feedback-name">Matheus Souza</span></figcaption>
       </figure>
       <figure class="tpl-card feedback-card">
-        <a class="feedback-link" href="assets/feedbacks/thiago-bezo.webp" target="_blank" rel="noopener" aria-label="Ampliar conversa de Thiago Bezo (abre em nova aba)">
-          <img src="assets/feedbacks/thiago-bezo.webp" width="948" height="1557" alt="Print da conversa de Thiago Bezo sobre sua experiência com o WebMuse" loading="lazy" decoding="async">
-        </a>
-        <figcaption><span class="feedback-name">Thiago Bezo</span><span class="feedback-open">Toque no print para ampliar</span></figcaption>
+        <div class="feedback-image">
+          <img src="assets/feedbacks/thiago-bezo.webp" width="948" height="1557" alt="Print da conversa de Thiago Bezo sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
+        </div>
+        <figcaption><span class="feedback-name">Thiago Bezo</span></figcaption>
       </figure>
     </div>
     <div class="tpl-dots" id="feedbackDots" role="group" aria-label="Navegar pelos feedbacks"></div>
@@ -2579,6 +2576,10 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     }, { passive: true });
     updateDots();
   }
+  document.querySelectorAll(".feedback-image").forEach(function(image){
+    image.addEventListener("contextmenu", function(event){ event.preventDefault(); });
+    image.addEventListener("dragstart", function(event){ event.preventDefault(); });
+  });
   setupCarousel("feedbackTrack", "feedbackDots",
     ["Alessandra Monte","Carlos Alcântara","Matheus Souza","Thiago Bezo"],
     "Ver feedback de ");
