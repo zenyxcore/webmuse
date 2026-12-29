@@ -1121,6 +1121,15 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 .demo-state.show{display:block}
 .demo-state h4{font-size:17px;font-weight:900;margin-bottom:6px}
 .demo-state p{color:var(--muted);font-size:14px}
+.pay-state{display:none;margin-top:18px;text-align:center;background:var(--blue-soft);border:1px solid rgba(46,124,246,.5);border-radius:16px;padding:22px 18px}
+.pay-state.show{display:block}
+.pay-state h4{font-size:18px;font-weight:900;margin-bottom:6px}
+.pay-state p{color:var(--muted);font-size:14px}
+.pay-state .qr-box{background:#fff;border-radius:14px;padding:12px;width:fit-content;margin:16px auto}
+.pay-state .qr-box img{width:220px;height:220px;object-fit:contain}
+.pay-state textarea{width:100%;margin-top:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px;font-size:12px;resize:none}
+.pay-state .btn{margin-top:14px}
+.pay-state .wait{margin-top:14px;color:var(--blue-bright);font-weight:800;font-size:13.5px}
 
 .progress-track{
   position:sticky;top:0;z-index:55;height:3px;
@@ -1193,17 +1202,6 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
-
-/* Feedbacks enviados pelos alunos */
-.feedbacks{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.feedback-track{gap:20px;padding:10px 2px 20px;scroll-padding-inline:2px}
-.feedback-card{width:min(290px,82vw);text-align:left}
-.feedback-image{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.feedback-image img{width:100%;height:auto;pointer-events:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-.feedback-card figcaption{margin-top:12px}
-.feedback-name{display:block;font-size:16px;font-weight:800}
-@media(min-width:900px){.feedback-card{width:calc((100% - 60px)/4)}}
-
 </style>
 </head>
 <body>
@@ -1252,7 +1250,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
         <ul class="contrast-list">
           <li><span class="contrast-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Pedir um site premium</li>
           <li><span class="contrast-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>Publicar no domínio do cliente</li>
-          <li><span class="contrast-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.85 11.85 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.8 1.48h.01C18.64 23.84 24 18.47 24 11.88c0-3.17-1.24-6.16-3.48-8.4ZM12.05 21.82a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.47 4.45-9.92 9.92-9.92a9.85 9.85 0 0 1 7.01 2.91 9.85 9.85 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.96 9.86Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.73 2.02-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35Z"/></svg></span>Fechar pelo WhatsApp</li>
+          <li><span class="contrast-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Fechar pelo WhatsApp</li>
           <li><span class="contrast-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span>Cobrar todo mês pela manutenção</li>
         </ul>
         <p class="contrast-result"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Resultado: uma nova renda em 2027.</span></p>
@@ -1686,41 +1684,6 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   </div>
 </section>
 
-<section class="feedbacks" id="feedbacks" aria-labelledby="feedbackTitle">
-  <div class="wrap">
-    <p class="section-label">Feedback dos alunos</p>
-    <h2 class="center" id="feedbackTitle">Quem está colocando o <span class="hl">WebMuse em prática</span></h2>
-    <p class="lead">Veja o que os alunos compartilharam sobre seus primeiros projetos.</p>
-    <div class="tpl-track feedback-track" id="feedbackTrack" role="region" aria-label="Conversas dos alunos" tabindex="0">
-      <figure class="tpl-card feedback-card">
-        <div class="feedback-image">
-          <img src="assets/feedbacks/alessandra-monte.webp" width="1024" height="1792" alt="Print da conversa de Alessandra Monte sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
-        </div>
-        <figcaption><span class="feedback-name">Alessandra Monte</span></figcaption>
-      </figure>
-      <figure class="tpl-card feedback-card">
-        <div class="feedback-image">
-          <img src="assets/feedbacks/carlos-alcantara.webp" width="1024" height="1792" alt="Print da conversa de Carlos Alcântara sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
-        </div>
-        <figcaption><span class="feedback-name">Carlos Alcântara</span></figcaption>
-      </figure>
-      <figure class="tpl-card feedback-card">
-        <div class="feedback-image">
-          <img src="assets/feedbacks/matheus-souza.webp" width="1024" height="1792" alt="Print da conversa de Matheus Souza sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
-        </div>
-        <figcaption><span class="feedback-name">Matheus Souza</span></figcaption>
-      </figure>
-      <figure class="tpl-card feedback-card">
-        <div class="feedback-image">
-          <img src="assets/feedbacks/thiago-bezo.webp" width="948" height="1557" alt="Print da conversa de Thiago Bezo sobre sua experiência com o WebMuse" loading="lazy" decoding="async" draggable="false">
-        </div>
-        <figcaption><span class="feedback-name">Thiago Bezo</span></figcaption>
-      </figure>
-    </div>
-    <div class="tpl-dots" id="feedbackDots" role="group" aria-label="Navegar pelos feedbacks"></div>
-  </div>
-</section>
-
 <section class="plans" id="planos">
   <div class="wrap">
     <p class="section-label">Os planos</p>
@@ -2010,8 +1973,18 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     <p class="checkout-micro">Pagamento único · Sem mensalidade · Acesso imediato</p>
 
     <div class="demo-state" id="demoState">
-      <h4>Checkout em configuração</h4>
-      <p>O pagamento ainda não está ativo nesta página, então nenhuma cobrança foi feita. Volte em instantes para concluir sua compra.</p>
+      <h4 id="demoTitle">Checkout em configuração</h4>
+      <p id="demoText">O pagamento ainda não está ativo nesta página, então nenhuma cobrança foi feita. Volte em instantes para concluir sua compra.</p>
+    </div>
+
+    <div class="pay-state" id="payState">
+      <h4 id="payTitle">Pague com Pix pra garantir seu WebMuse</h4>
+      <p id="payText">Abra o app do seu banco, escaneie o QR Code ou cole o código abaixo. Assim que confirmar, seu acesso é liberado.</p>
+      <div class="qr-box" id="qrBox"><img id="qrImg" alt="QR Code Pix"><div id="qrGen"></div></div>
+      <textarea id="pixCode" rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
+      <button class="btn btn-blue" type="button" id="copyPixBtn">Copiar código Pix</button>
+      <p class="wait" id="payWait">Aguardando a confirmação do pagamento...</p>
+      <a class="btn btn-green" id="successBtn" href="https://appwebmuse.vercel.app" target="_blank" rel="noopener" style="display:none">Entrar na área de membros</a>
     </div>
   </div>
 </div>
@@ -2044,6 +2017,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   var demoState = document.getElementById("demoState");
   var sticky    = document.getElementById("stickyCta");
   var currentPlan = null;
+  var currentPlanKey = null;
   var modalOpen = false;
   var pushedState = false;
   var paymentMethod = "pix";
@@ -2109,8 +2083,14 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     renderSummary();
   }
 
-  document.getElementById("pay-pix").addEventListener("click", function(){ selectPayment("pix"); });
-  document.getElementById("pay-cartao").addEventListener("click", function(){ selectPayment("cartao"); });
+  var paymentInfoSent = {};
+  function trackPaymentInfo(method){
+    if(paymentInfoSent[method] || !currentPlan) return;
+    paymentInfoSent[method] = true;
+    pixelTrack("AddPaymentInfo", {content_name: currentPlan.name, content_ids: idsDoPedido(), content_type: "product", currency: "BRL", value: currentTotal(), payment_method: method === "cartao" ? "creditcard" : "pix"});
+  }
+  document.getElementById("pay-pix").addEventListener("click", function(){ selectPayment("pix"); trackPaymentInfo("pix"); });
+  document.getElementById("pay-cartao").addEventListener("click", function(){ selectPayment("cartao"); trackPaymentInfo("cartao"); });
   installmentsSelect.addEventListener("change", renderSummary);
 
   var checkoutTimerEl = document.getElementById("checkoutTimer");
@@ -2138,6 +2118,8 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 
   function openCheckout(planKey){
     currentPlan = PLANS[planKey];
+    currentPlanKey = planKey;
+    pixelTrack("InitiateCheckout", {content_name: currentPlan.name, content_ids: ["webmuse-" + planKey], content_type: "product", currency: "BRL", value: currentPlan.price, num_items: 1});
     planLine.innerHTML = "<b>" + currentPlan.name + "</b> · " + brl(currentPlan.price) + " · pagamento único";
     demoState.classList.remove("show");
     renderSummary();
@@ -2299,9 +2281,294 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       demoState.classList.remove("show");
       return;
     }
-    demoState.classList.add("show");
-    demoState.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    processarPagamento(nome, email, whats);
   });
+
+
+  /* ===== Infra: pixel (via /api/config), UTM, ValidaPay, Purchase ===== */
+  var wmConfig = { pixelId: null, validapayPublicId: null };
+  var purchaseSent = {};
+  var pollTimer = null, pollStart = 0, pedidoAtual = null, enviando = false;
+
+  function pixelTrack(evento, params, eventId){
+    if(typeof window.fbq !== "function") return;
+    if(eventId) window.fbq("track", evento, params, {eventID: String(eventId)});
+    else window.fbq("track", evento, params);
+  }
+  function initPixel(pixelId){
+    if(!pixelId || window.__webmusePixel) return;
+    window.__webmusePixel = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", pixelId);
+    window.fbq("track", "PageView");
+  }
+  fetch("/api/config", {headers: {"Accept": "application/json"}})
+    .then(function(r){ return r.json(); })
+    .then(function(c){ wmConfig = c || wmConfig; initPixel(wmConfig.pixelId); })
+    .catch(function(){});
+
+  var UTM_KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
+  function utmsCapturadas(){
+    var daUrl = {};
+    try{
+      var params = new URLSearchParams(window.location.search);
+      UTM_KEYS.forEach(function(k){ var v = params.get(k); if(v && v.trim()) daUrl[k] = v.trim().slice(0,200); });
+    }catch(e){}
+    if(Object.keys(daUrl).length){
+      try{ localStorage.setItem("webmuse_utms", JSON.stringify(daUrl)); }catch(e){}
+      return daUrl;
+    }
+    try{ return JSON.parse(localStorage.getItem("webmuse_utms") || "{}") || {}; }catch(e){ return {}; }
+  }
+  utmsCapturadas();
+  function cookieMeta(nome){
+    var m = document.cookie.match(new RegExp("(?:^|; )" + nome + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function idsDoPedido(){
+    var ids = ["webmuse-" + (currentPlanKey || "premium")];
+    ADDONS.forEach(function(a){ if(document.getElementById("check-" + a.id).checked) ids.push("webmuse-" + a.id); });
+    return ids;
+  }
+  var viewContentSent = false;
+  function dispararViewContent(){
+    if(viewContentSent) return;
+    viewContentSent = true;
+    pixelTrack("ViewContent", {content_name: "WebMuse", content_ids: ["webmuse-premium","webmuse-basico"], content_type: "product", currency: "BRL", value: PLANS.premium.price});
+  }
+  var planosEl = document.getElementById("planos");
+  if(planosEl && "IntersectionObserver" in window){
+    var vcObs = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){ dispararViewContent(); vcObs.disconnect(); }
+    }, {threshold: 0.2});
+    vcObs.observe(planosEl);
+  }
+
+  function mostrarMensagem(titulo, texto){
+    document.getElementById("demoTitle").textContent = titulo;
+    document.getElementById("demoText").textContent = texto;
+    demoState.classList.add("show");
+    demoState.scrollIntoView({behavior: "smooth", block: "nearest"});
+  }
+  function mostrarSucesso(pedido){
+    pararPolling();
+    try{ localStorage.removeItem("webmuse_pedido_pendente"); }catch(e){}
+    if(pedido && pedido.id && !purchaseSent[pedido.id]){
+      purchaseSent[pedido.id] = true;
+      try{ localStorage.setItem("webmuse_purchase_" + pedido.id, "1"); }catch(e){}
+      var params = {content_name: pedido.planName, content_ids: pedido.ids, content_type: "product", currency: "BRL", value: pedido.total, num_items: pedido.ids.length};
+      var utms = pedido.utm || utmsCapturadas();
+      for(var k in utms) params[k] = utms[k];
+      pixelTrack("Purchase", params, pedido.id);
+    }
+    demoState.classList.remove("show");
+    var box = document.getElementById("payState");
+    document.getElementById("payTitle").textContent = "Pagamento confirmado. Bem-vindo ao WebMuse!";
+    document.getElementById("payText").textContent = "Seu acesso está liberado. Entre na área de membros com o e-mail da compra (" + (pedido ? pedido.email : "") + ") e crie sua senha no primeiro acesso.";
+    document.getElementById("qrBox").style.display = "none";
+    document.getElementById("pixCode").style.display = "none";
+    document.getElementById("copyPixBtn").style.display = "none";
+    document.getElementById("payWait").style.display = "none";
+    document.getElementById("successBtn").style.display = "";
+    box.classList.add("show");
+    box.scrollIntoView({behavior: "smooth", block: "nearest"});
+  }
+  function mostrarEsperaPix(pedido, pix){
+    demoState.classList.remove("show");
+    var box = document.getElementById("payState");
+    document.getElementById("payTitle").textContent = "Pague com Pix pra garantir seu WebMuse";
+    document.getElementById("payText").textContent = "Abra o app do seu banco, escaneie o QR Code ou cole o código abaixo. Assim que confirmar, seu acesso é liberado aqui mesmo.";
+    document.getElementById("successBtn").style.display = "none";
+    document.getElementById("payWait").style.display = "";
+    document.getElementById("payWait").textContent = "Aguardando a confirmação do pagamento...";
+    var emv = pix && pix.emv, qr = pix && pix.qrCode;
+    var img = document.getElementById("qrImg"), gen = document.getElementById("qrGen");
+    gen.innerHTML = "";
+    if(qr && (qr.indexOf("data:image") === 0 || /^https?:\/\//.test(qr))){
+      img.src = qr; img.style.display = ""; gen.style.display = "none";
+      document.getElementById("qrBox").style.display = "";
+    } else if(emv && typeof window.QRCode === "function"){
+      img.style.display = "none"; gen.style.display = "";
+      new window.QRCode(gen, {text: emv, width: 220, height: 220, correctLevel: window.QRCode.CorrectLevel.M});
+      document.getElementById("qrBox").style.display = "";
+    } else {
+      document.getElementById("qrBox").style.display = "none";
+    }
+    var codeEl = document.getElementById("pixCode");
+    codeEl.style.display = emv ? "" : "none";
+    codeEl.value = emv || "";
+    document.getElementById("copyPixBtn").style.display = emv ? "" : "none";
+    box.classList.add("show");
+    box.scrollIntoView({behavior: "smooth", block: "nearest"});
+    iniciarPolling();
+  }
+  document.getElementById("copyPixBtn").addEventListener("click", function(){
+    var codeEl = document.getElementById("pixCode"), btn = this;
+    function ok(){ btn.textContent = "Código copiado"; setTimeout(function(){ btn.textContent = "Copiar código Pix"; }, 3000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(codeEl.value).then(ok).catch(function(){ codeEl.select(); document.execCommand("copy"); ok(); });
+    } else { codeEl.select(); document.execCommand("copy"); ok(); }
+  });
+  function pararPolling(){ if(pollTimer){ clearTimeout(pollTimer); pollTimer = null; } }
+  function iniciarPolling(){
+    pararPolling();
+    if(!pedidoAtual || !pedidoAtual.id) return;
+    try{ localStorage.setItem("webmuse_pedido_pendente", JSON.stringify(pedidoAtual)); }catch(e){}
+    pollTimer = setTimeout(consultarStatus, 4000);
+  }
+  function statusUrl(pedido){
+    var utms = pedido.utm || {};
+    var qs = "/api/status?id=" + encodeURIComponent(pedido.id) +
+      "&fbp=" + encodeURIComponent(cookieMeta("_fbp") || "") +
+      "&fbc=" + encodeURIComponent(cookieMeta("_fbc") || "");
+    for(var k in utms) qs += "&" + k + "=" + encodeURIComponent(utms[k]);
+    return qs;
+  }
+  function consultarStatus(){
+    if(!pedidoAtual || !pedidoAtual.id) return;
+    fetch(statusUrl(pedidoAtual), {headers: {"Accept": "application/json"}})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var st = String((d && d.status) || "").toUpperCase();
+        if(st === "PAID"){ mostrarSucesso(pedidoAtual); return; }
+        if(["FAILED","CANCELED","CANCELLED","EXPIRED","DECLINED","REFUSED"].indexOf(st) > -1){
+          pararPolling();
+          document.getElementById("payWait").textContent = "Este pagamento expirou ou foi cancelado. Feche e finalize de novo pra gerar um novo código, sem pagar nada a mais.";
+          return;
+        }
+        if(Date.now() - pollStart > 20 * 60 * 1000){
+          document.getElementById("payWait").textContent = "Ainda não recebemos a confirmação por aqui. Se você já pagou, seu acesso é liberado assim que o pagamento cair.";
+          return;
+        }
+        iniciarPolling();
+      })
+      .catch(function(){ iniciarPolling(); });
+  }
+  /* Retomada: Pix pago fora da página não perde o Purchase. */
+  (function retomarPendente(){
+    var pendente = null;
+    try{ pendente = JSON.parse(localStorage.getItem("webmuse_pedido_pendente") || "null"); }catch(e){}
+    if(!pendente || !pendente.id) return;
+    try{ if(localStorage.getItem("webmuse_purchase_" + pendente.id)){ localStorage.removeItem("webmuse_pedido_pendente"); return; } }catch(e){}
+    var tentativas = 0;
+    function conferir(){
+      tentativas++;
+      fetch(statusUrl(pendente), {headers: {"Accept": "application/json"}})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          var st = String((d && d.status) || "").toUpperCase();
+          if(st === "PAID"){
+            if(!purchaseSent[pendente.id]){
+              purchaseSent[pendente.id] = true;
+              try{ localStorage.setItem("webmuse_purchase_" + pendente.id, "1"); localStorage.removeItem("webmuse_pedido_pendente"); }catch(e){}
+              var params = {content_name: pendente.planName, content_ids: pendente.ids, content_type: "product", currency: "BRL", value: pendente.total, num_items: (pendente.ids || []).length};
+              var utms = pendente.utm || utmsCapturadas();
+              for(var k in utms) params[k] = utms[k];
+              pixelTrack("Purchase", params, pendente.id);
+            }
+            return;
+          }
+          if(["FAILED","CANCELED","CANCELLED","EXPIRED","DECLINED","REFUSED"].indexOf(st) > -1){
+            try{ localStorage.removeItem("webmuse_pedido_pendente"); }catch(e){}
+            return;
+          }
+          if(tentativas < 60) setTimeout(conferir, 10000);
+        })
+        .catch(function(){ if(tentativas < 60) setTimeout(conferir, 10000); });
+    }
+    conferir();
+  })();
+
+  function tokenizarCartao(nome, email, cpfDigits){
+    var publicId = wmConfig.validapayPublicId;
+    if(!publicId) return Promise.reject(new Error("sem public id"));
+    var exp = cardExpiry.value.trim().split("/");
+    var expiration = exp[0] + "/20" + exp[1];
+    return fetch("https://api.validapay.com.br/v1/payment-sessions", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({publicId: publicId})
+    }).then(function(r){ return r.json(); }).then(function(session){
+      var deviceId = session && session.fingerprint && session.fingerprint.dfpId;
+      return fetch("https://api.validapay.com.br/v1/payment-sessions/payment-methods", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          publicId: publicId,
+          cardHolderName: nome.toUpperCase(),
+          number: cardNumber.value.replace(/\D/g, ""),
+          cvv: cardCvv.value.trim(),
+          expiration: expiration,
+          customer: {name: nome, email: email, document: cpfDigits}
+        })
+      }).then(function(r){ return r.json(); }).then(function(tok){
+        var cardToken = tok && (tok.cardToken || tok.token);
+        if(!cardToken || !deviceId) throw new Error("tokenize");
+        return {cardToken: cardToken, deviceId: deviceId};
+      });
+    });
+  }
+
+  function processarPagamento(nome, email, whats){
+    if(enviando) return;
+    enviando = true;
+    demoState.classList.remove("show");
+    var btn = document.getElementById("finalizeBtn");
+    var btnHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = paymentMethod === "pix" ? "Gerando seu Pix..." : "Processando...";
+    var complementos = ADDONS.filter(function(a){ return document.getElementById("check-" + a.id).checked; }).map(function(a){ return a.id; });
+    var pedido = {
+      id: null, planName: currentPlan.name, ids: idsDoPedido(), total: currentTotal(),
+      email: email, metodo: paymentMethod, utm: utmsCapturadas()
+    };
+    var payload = {
+      plan: currentPlanKey, complementos: complementos,
+      nome: nome, email: email, whatsapp: whats, cpf: cpf.value.replace(/\D/g, ""),
+      metodo: paymentMethod, fbp: cookieMeta("_fbp"), fbc: cookieMeta("_fbc"), utm: pedido.utm
+    };
+    for(var k in pedido.utm) payload[k] = pedido.utm[k];
+    var preparar = paymentMethod === "cartao"
+      ? tokenizarCartao(nome, email, payload.cpf).then(function(t){
+          payload.cardToken = t.cardToken; payload.deviceId = t.deviceId;
+          payload.installments = parseInt(installmentsSelect.value, 10) || 1;
+        })
+      : Promise.resolve();
+    preparar.then(function(){
+      return fetch("/api/checkout", {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(payload)
+      });
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){ return {ok: r.ok, status: r.status, dados: d}; });
+    }).then(function(resp){
+      var d = resp.dados || {};
+      if(resp.ok && d.chargeId){
+        pedido.id = d.chargeId;
+        pedidoAtual = pedido;
+        pollStart = Date.now();
+        var st = String(d.status || "").toUpperCase();
+        if(st === "PAID"){ mostrarSucesso(pedido); return; }
+        if(paymentMethod === "pix" && d.pix && (d.pix.emv || d.pix.qrCode)){ mostrarEsperaPix(pedido, d.pix); return; }
+        /* cartão em análise ou Pix sem código: acompanha pelo status */
+        mostrarEsperaPix(pedido, d.pix || {});
+        document.getElementById("payTitle").textContent = paymentMethod === "cartao" ? "Pagamento em análise" : "Aguardando confirmação";
+        return;
+      }
+      mostrarMensagem(
+        d.error === "config" ? "Checkout em configuração" : "Não deu pra iniciar o pagamento",
+        d.message || "Não conseguimos iniciar o pagamento agora e nada foi cobrado. Confira sua conexão e tente de novo em instantes."
+      );
+    }).catch(function(){
+      mostrarMensagem("Não deu pra iniciar o pagamento",
+        paymentMethod === "cartao"
+          ? "O cartão não pôde ser processado agora e nada foi cobrado. Tente de novo ou pague no Pix, que confirma na hora."
+          : "Não conseguimos iniciar o pagamento agora e nada foi cobrado. Confira sua conexão e tente de novo em instantes.");
+    }).then(function(){
+      enviando = false;
+      btn.disabled = false;
+      btn.innerHTML = btnHtml;
+    });
+  }
 
   document.querySelectorAll(".faq-q").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -2576,13 +2843,6 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     }, { passive: true });
     updateDots();
   }
-  document.querySelectorAll(".feedback-image").forEach(function(image){
-    image.addEventListener("contextmenu", function(event){ event.preventDefault(); });
-    image.addEventListener("dragstart", function(event){ event.preventDefault(); });
-  });
-  setupCarousel("feedbackTrack", "feedbackDots",
-    ["Alessandra Monte","Carlos Alcântara","Matheus Souza","Thiago Bezo"],
-    "Ver feedback de ");
   setupCarousel("tplTrack", "tplDots",
     ["Academia","Clínica","Construtora","Estética","Imobiliária","Mais 5 nichos"],
     "Ver template: ");
@@ -2591,5 +2851,6 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     "Ver tela da área de membros: ");
 })();
 </script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
 </html>
