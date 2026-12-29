@@ -220,19 +220,81 @@ h2 .hl{color:var(--blue-bright)}
 }
 
 .modules{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.module-list{display:grid;gap:10px;margin-top:30px}
-.module{
-  display:flex;align-items:center;gap:14px;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:15px 18px;
+.quest{margin-top:30px}
+.quest-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:10px;
 }
-.module .n{
-  flex:0 0 auto;width:34px;height:34px;border-radius:10px;
-  background:var(--blue);color:#fff;
+.quest-head p{font-size:14px;font-weight:700;color:var(--muted);line-height:1.35}
+.quest-count{
+  flex:0 0 auto;font-size:13px;font-weight:900;color:#BFD8FF;
+  background:var(--blue-soft);border:1px solid rgba(46,124,246,.45);
+  padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums;
+}
+.quest-track{
+  height:8px;border-radius:99px;margin-bottom:16px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);
+  overflow:hidden;
+}
+.quest-fill{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),var(--blue-bright));
+  box-shadow:0 0 14px rgba(46,124,246,.8);
+  transition:width .45s ease;
+}
+.quest-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quest-card{
+  position:relative;text-align:left;width:100%;
+  display:flex;flex-direction:column;
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1.5px solid var(--line);border-radius:18px;
+  padding:11px 12px 10px;min-height:112px;
+  transition:border-color .25s ease,background .25s ease,transform .15s ease;
+}
+.quest-card:active{transform:scale(.97)}
+.quest-card.open{
+  grid-column:1/-1;border-color:rgba(46,124,246,.65);
+  background:linear-gradient(160deg,#0D1E42,var(--card));
+}
+.quest-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.quest-seal{
+  width:29px;height:29px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:14px;
+  background:var(--card);border:2px solid rgba(255,255,255,.16);
+  color:var(--muted2);font-size:14px;font-weight:900;
+  transition:background .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s ease;
 }
-.module span{font-weight:700;font-size:15.5px;line-height:1.35}
+.quest-card.lit .quest-seal{
+  background:var(--blue);border-color:var(--blue-bright);color:#fff;
+  box-shadow:0 0 0 5px rgba(2,89,222,.16),0 8px 20px rgba(2,89,222,.55);
+  transform:scale(1.07);
+}
+.quest-ico{color:var(--muted2);display:flex;transition:color .35s ease}
+.quest-card.lit .quest-ico{color:var(--blue-bright)}
+.quest-title{display:block;font-size:14px;font-weight:800;line-height:1.28}
+.quest-result{
+  margin-top:auto;padding-top:6px;
+  display:flex;align-items:center;gap:5px;
+  color:#5EEAB5;font-size:11.5px;font-weight:800;line-height:1.25;
+}
+.quest-result svg{flex:0 0 auto}
+.quest-detail{
+  display:block;
+  margin-top:11px;padding-top:11px;
+  border-top:1px dashed rgba(143,190,255,.3);
+  color:var(--muted);font-size:14.5px;line-height:1.5;
+}
+.quest-detail[hidden]{display:none}
+.quest-seen{
+  position:absolute;top:-8px;right:-6px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--green);color:#04150C;
+  display:none;align-items:center;justify-content:center;
+  box-shadow:0 6px 14px rgba(22,199,132,.45);
+}
+.quest-card.seen .quest-seen{display:flex}
+.quest-card.seen{border-color:rgba(22,199,132,.45)}
+.quest-card.open.seen{border-color:rgba(46,124,246,.65)}
 
 .expert-card{
   margin-top:32px;
@@ -584,7 +646,10 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   .guarantee-visual .seal-img{width:172px}
   .guarantee-visual .mascot-garantia{width:126px}
   .pain-grid{grid-template-columns:repeat(3,1fr)}
-  .module-list{grid-template-columns:1fr 1fr}
+  .quest-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+  .quest-card{min-height:136px;padding:15px}
+  .quest-card.open{grid-column:span 2}
+  .quest-title{font-size:15.5px}
   .bonus-grid{grid-template-columns:1fr 1fr}
   .bonus img{width:118px}
   .plan-grid{grid-template-columns:1.08fr .92fr;gap:26px}
@@ -726,15 +791,70 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       </div>
     </div>
 
-    <div class="module-list">
-      <div class="module"><span class="n">1</span><span>Conta nova do zero</span></div>
-      <div class="module"><span class="n">2</span><span>Seu primeiro site premium</span></div>
-      <div class="module"><span class="n">3</span><span>Branding rápido do negócio</span></div>
-      <div class="module"><span class="n">4</span><span>Publicar e conectar o domínio</span></div>
-      <div class="module"><span class="n">5</span><span>Academia, clínica e construtora na prática</span></div>
-      <div class="module"><span class="n">6</span><span>Captação e abordagem de clientes</span></div>
-      <div class="module"><span class="n">7</span><span>Precificação e fechamento</span></div>
-      <div class="module"><span class="n">8</span><span>Manutenção mensal recorrente</span></div>
+    <div class="quest" id="quest">
+      <div class="quest-head">
+        <p>8 fases, do zero ao cliente pagando.<br>Toque numa fase pra abrir.</p>
+        <span class="quest-count" id="questCount" aria-live="polite">0/8 fases</span>
+      </div>
+      <div class="quest-track" aria-hidden="true"><div class="quest-fill" id="questFill"></div></div>
+      <div class="quest-grid">
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-1">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">1</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5 1.5 0 2.9.4 4 1.2M18 14v6M15 17h6"/></svg></span></span>
+          <span class="quest-title">Conta nova do zero</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Conta pronta pra criar</span>
+          <span class="quest-detail" id="quest-detail-1" hidden>Você cria sua conta do zero, do jeito certo, sem pagar ferramenta pra começar.</span>
+        </button>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-2">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">2</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8.5h18M8.5 21h7M12 17v4"/></svg></span></span>
+          <span class="quest-title">Seu primeiro site premium</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Site nível agência</span>
+          <span class="quest-detail" id="quest-detail-2" hidden>Você pede no chat e o Muse constrói: menu, headline, botão e seções com cara de agência.</span>
+        </button>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-3">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">3</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.2" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="quest-title">Branding rápido do negócio</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Identidade pronta</span>
+          <span class="quest-detail" id="quest-detail-3" hidden>Cor, fonte e visual combinando com o negócio, pra o site parecer feito sob medida.</span>
+        </button>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-4">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">4</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg></span></span>
+          <span class="quest-title">Publicar e conectar o domínio</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Domínio do cliente</span>
+          <span class="quest-detail" id="quest-detail-4" hidden>O site sai do chat e entra no ar de verdade, com o domínio no nome do cliente.</span>
+        </button>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-5">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">5</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span></span>
+          <span class="quest-title">Academia, clínica e construtora na prática</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>3 nichos completos</span>
+          <span class="quest-detail" id="quest-detail-5" hidden>Três sites completos, um de cada nicho, pra você repetir o processo com qualquer cliente.</span>
+        </button>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-6">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">6</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span></span>
+          <span class="quest-title">Captação e abordagem de clientes</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cliente na conversa</span>
+          <span class="quest-detail" id="quest-detail-6" hidden>Onde achar negócio local sem site e como abordar pelo WhatsApp sem parecer spam.</span>
+        </button>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-7">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">7</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3H5a2 2 0 0 0-2 2v7.6a2 2 0 0 0 .6 1.4l8 8a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8l-8-8A2 2 0 0 0 12.6 3z"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="quest-title">Precificação e fechamento</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Proposta fechada</span>
+          <span class="quest-detail" id="quest-detail-7" hidden>Quanto cobrar por tipo de site e como apresentar o preço pra fechar sem desconto.</span>
+        </button>
+        <button class="quest-card" type="button" aria-expanded="false" aria-controls="quest-detail-8">
+          <span class="quest-seen" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="quest-top"><span class="quest-seal" aria-hidden="true">8</span><span class="quest-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6M20.5 3.5v5h-5"/></svg></span></span>
+          <span class="quest-title">Manutenção mensal recorrente</span>
+          <span class="quest-result"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mensalidade ativa</span>
+          <span class="quest-detail" id="quest-detail-8" hidden>Você cuida do site do cliente e cobra a mensalidade. É a fase que paga todo mês.</span>
+        </button>
+      </div>
     </div>
     <div class="scroll-cta"><a href="#planos">Ver os planos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></a></div>
   </div>
@@ -1277,6 +1397,56 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     });
   });
 
+  /* Trilha de fases: selos acendem em sequência, toque abre o detalhe */
+  var questCards = Array.prototype.slice.call(document.querySelectorAll(".quest-card"));
+  var questFill = document.getElementById("questFill");
+  var questCount = document.getElementById("questCount");
+  var questLit = 0;
+  function lightQuestCard(card){
+    if(card.classList.contains("lit")) return;
+    card.classList.add("lit");
+    questLit++;
+    questFill.style.width = (questLit / questCards.length * 100) + "%";
+    questCount.textContent = questLit + "/" + questCards.length + " fases";
+  }
+  function lightAllQuest(){
+    questCards.forEach(function(card, i){
+      if(reducedMotion){
+        lightQuestCard(card);
+      }else{
+        window.setTimeout(function(){ lightQuestCard(card); }, i * 130);
+      }
+    });
+  }
+  questCards.forEach(function(card){
+    card.addEventListener("click", function(){
+      var wasOpen = card.classList.contains("open");
+      questCards.forEach(function(c){
+        c.classList.remove("open");
+        c.setAttribute("aria-expanded", "false");
+        c.querySelector(".quest-detail").hidden = true;
+      });
+      lightQuestCard(card);
+      card.classList.add("seen");
+      if(!wasOpen){
+        card.classList.add("open");
+        card.setAttribute("aria-expanded", "true");
+        card.querySelector(".quest-detail").hidden = false;
+      }
+    });
+  });
+  if("IntersectionObserver" in window){
+    var questObserver = new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){
+        lightAllQuest();
+        questObserver.disconnect();
+      }
+    }, { threshold: 0.2 });
+    questObserver.observe(document.getElementById("quest"));
+  }else{
+    lightAllQuest();
+  }
+
   /* Jornada: selos acendem ao entrar na tela */
   var journeySteps = Array.prototype.slice.call(document.querySelectorAll("#journey .step"));
   var journeyFill = document.getElementById("journeyFill");
@@ -1320,7 +1490,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   if("IntersectionObserver" in window && !reducedMotion){
     /* Surgimento suave das seções */
     var revealEls = document.querySelectorAll(
-      ".pain-card, .step, .module, .bonus, .plan, .faq-item, .expert-card, .niche-picker"
+      ".pain-card, .step, .bonus, .plan, .faq-item, .expert-card, .niche-picker"
     );
     revealEls.forEach(function(el){
       var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
