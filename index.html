@@ -151,16 +151,21 @@ h1 .hl{color:var(--blue-bright)}
   display:flex;align-items:flex-end;justify-content:flex-end;gap:2px;
   position:relative;
 }
-.journey-mascot .mascot-bubble{position:relative;bottom:auto;right:auto;margin-bottom:96px;border-radius:14px 14px 4px 14px;font-size:14px;padding:10px 14px}
+.journey-mascot .mascot-bubble{
+  position:relative;bottom:auto;right:auto;z-index:2;
+  margin-bottom:124px;margin-right:-14px;
+  max-width:132px;white-space:normal;text-align:center;
+  border-radius:14px 14px 4px 14px;font-size:14px;padding:10px 14px;
+}
 .journey-mascot img{
-  width:150px;flex:0 0 auto;
+  width:min(196px,56vw);flex:0 0 auto;
   filter:drop-shadow(0 16px 24px rgba(2,89,222,.4));
   animation:mascotFloat 3.8s ease-in-out infinite alternate;
 }
-.guarantee-visual{display:flex;align-items:flex-end;justify-content:center}
-.guarantee-visual .seal-img{width:150px}
+.guarantee-visual{display:flex;align-items:flex-end;justify-content:center;max-width:100%}
+.guarantee-visual .seal-img{width:min(150px,42vw)}
 .guarantee-visual .mascot-garantia{
-  width:134px;margin-left:-26px;
+  width:min(178px,50vw);margin-left:-26px;
   filter:drop-shadow(0 16px 24px rgba(2,89,222,.4));
   animation:mascotFloat 4s ease-in-out infinite alternate;
 }
@@ -1050,10 +1055,10 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   .hero-visual{margin-bottom:188px}
   .mascot-hero{left:-24px;bottom:-164px;width:196px}
   .mascot-hero .mascot-bubble{left:calc(100% - 24px);bottom:90px;width:196px;max-width:none;font-size:15px}
-  .journey-mascot .mascot-bubble{margin-bottom:112px}
-  .journey-mascot img{width:172px}
-  .guarantee-visual .seal-img{width:172px}
-  .guarantee-visual .mascot-garantia{width:152px}
+  .journey-mascot .mascot-bubble{margin-bottom:142px;margin-right:-8px;max-width:none;white-space:nowrap}
+  .journey-mascot img{width:224px}
+  .guarantee-visual .seal-img{width:180px}
+  .guarantee-visual .mascot-garantia{width:200px}
   .pain-grid{grid-template-columns:repeat(3,1fr)}
   .quest-grid{grid-template-columns:repeat(4,1fr);column-gap:12px}
   .quest-card{min-height:140px;padding:15px;margin-bottom:12px}
