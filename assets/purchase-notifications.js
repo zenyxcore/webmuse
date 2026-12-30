@@ -11,13 +11,13 @@
   var index = 0;
   var timer = null;
   var started = false;
-  var firstDelay = 14000;
+  var firstDelay = 6000;
   function schedule(callback, delay){clearTimeout(timer);timer = setTimeout(callback, delay);}
   function hide(){
     toast.classList.remove('purchase-toast-visible');
     toast.setAttribute('aria-hidden','true');
     index = (index + 1) % buyers.length;
-    schedule(show, 26800);
+    schedule(show, 10000);
   }
   function show(){
     if(document.hidden){schedule(show,1000);return;}
@@ -29,7 +29,7 @@
     toast.setAttribute('aria-hidden','false');
     toast.classList.add('purchase-toast-visible');
     started = true;
-    schedule(hide,5200);
+    schedule(hide,4000);
     var preload = new Image();
     preload.src = buyers[(index + 1) % buyers.length].avatar;
   }
@@ -38,7 +38,7 @@
       clearTimeout(timer);
       toast.classList.remove('purchase-toast-visible');
       toast.setAttribute('aria-hidden','true');
-    }else{schedule(show,started ? 32000 : firstDelay);}
+    }else{schedule(show,started ? 14000 : firstDelay);}
   });
   window.addEventListener('pagehide',function(){clearTimeout(timer);});
   window.addEventListener('pageshow',function(event){if(event.persisted) schedule(show,firstDelay);});
