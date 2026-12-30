@@ -1259,6 +1259,41 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 @media(max-width:759px){.wm-sim__panel{grid-template-columns:1fr;border-radius:22px}.wm-sim__controls{padding:24px 20px}.wm-sim__result{padding:26px 20px;border-left:0;border-top:1px solid var(--line)}.wm-sim__presets{gap:6px}.wm-sim__preset{padding:9px 10px;font-size:11px}.wm-sim__total{font-size:clamp(35px,10.4vw,48px)}}
 @media(prefers-reduced-motion:reduce){.wm-sim__meter span,.wm-sim__preset{transition:none}}
 
+
+/* Diagramação do checkout */
+.checkout-brand{margin-bottom:22px}
+.checkout-brand img{width:124px}
+.checkout-brand .checkout-secure{font-size:10px;letter-spacing:.08em;margin-top:8px}
+.modal-head{gap:16px;align-items:center}
+.modal-head h3{font-size:clamp(23px,6vw,29px);line-height:1.15;letter-spacing:-.025em;max-width:360px;text-wrap:balance}
+.checkout-copy{font-size:14px;line-height:1.6;margin-top:10px;max-width:440px}
+.checkout-product{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;padding:16px;margin-top:22px;border:1px solid rgba(92,155,255,.24);border-radius:18px;background:linear-gradient(125deg,rgba(2,89,222,.15),rgba(255,255,255,.015))}
+.checkout-product__visual{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1;border-radius:14px;background:radial-gradient(ellipse,rgba(2,89,222,.22),transparent 75%)}
+.checkout-product__visual img{width:100%;height:104px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.checkout-product__eyebrow{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8fbeff;margin-bottom:4px}
+.checkout-product__name{font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.checkout-product__detail{font-size:11px;line-height:1.5;color:var(--muted);margin-top:5px}
+.checkout-product__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 8px;margin-top:8px}
+.checkout-product__price strong{font-size:19px;font-weight:900;white-space:nowrap}
+.checkout-product__price span{color:var(--muted);font-size:10px;white-space:nowrap}
+.modal .summary{padding:20px;margin-top:24px;background:linear-gradient(135deg,rgba(2,89,222,.07),rgba(11,17,32,.9))}
+.modal .summary .summary-title{color:#c2cee1;letter-spacing:.09em;font-size:11px;margin-bottom:12px}
+.modal .summary .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:16px;padding:7px 0;font-size:13px;line-height:1.5}
+.modal .summary .row span:first-child{min-width:0;overflow-wrap:anywhere}
+.modal .summary .row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.modal .summary .total{border-top:1px solid rgba(255,255,255,.12);margin-top:10px;padding-top:16px;align-items:center;font-size:14px}
+.modal .summary .total span:last-child{font-size:26px;letter-spacing:-.035em}
+.modal .summary .summary-note{font-size:11px;font-weight:500;line-height:1.5;margin-top:6px}
+.modal .seals{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:18px 0 20px}
+.modal .seal{border:0;background:none;padding:0;border-radius:0;gap:7px;font-size:10px;line-height:1.5;font-weight:600;justify-content:center}
+.modal .seal>svg,.modal .seal>.brand-icon{flex-shrink:0}
+.modal .btn-finalize{min-height:58px;font-size:16px;letter-spacing:0;text-transform:none;animation:none;border-radius:14px;box-shadow:0 10px 26px rgba(22,199,132,.18)}
+.checkout-assurances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.checkout-assurances>span{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;color:#b8c6db;font-size:10px;font-weight:600;line-height:1.45}
+.checkout-assurances svg{width:17px;height:17px;color:#6ea9ff;flex-shrink:0}
+.checkout-delivery-note{font-size:11px;font-weight:400;line-height:1.6;text-align:center;color:var(--muted2);max-width:370px;margin:14px auto 0;text-wrap:balance}
+@media(max-width:360px){.checkout-product{grid-template-columns:80px minmax(0,1fr);gap:12px;padding:12px}.checkout-product__visual img{height:86px}.checkout-product__name{font-size:16px}.modal .summary{padding:16px}.modal .summary .row{gap:10px}.checkout-assurances>span{font-size:9px}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/purchase-notifications.css">
@@ -1961,14 +1996,22 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     </div>
     <div class="modal-head">
       <div>
-        <h3 id="checkoutTitle">Finalizar compra</h3>
-        <p class="plan-line" id="checkoutPlanLine"></p>
+        <h3 id="checkoutTitle">Seu próximo site começa aqui</h3>
       </div>
       <button class="modal-close" type="button" id="checkoutClose" aria-label="Fechar checkout">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <p class="checkout-copy">Preencha seus dados e receba o acesso <b>direto no seu e-mail</b>, logo após o pagamento.</p>
+    <p class="checkout-copy">Falta pouco para começar. Confira seu kit e informe os dados para receber o acesso <b>no seu e-mail.</b></p>
+    <div class="checkout-product">
+      <div class="checkout-product__visual"><img id="checkoutProductThumb" alt="Kit WebMuse com sites premium" width="104" height="104" decoding="async"></div>
+      <div class="checkout-product__info">
+        <p class="checkout-product__eyebrow">Seu kit digital</p>
+        <p class="checkout-product__name" id="checkoutPlanLine"></p>
+        <p class="checkout-product__detail" id="checkoutProductDetail"></p>
+        <p class="checkout-product__price"><strong id="checkoutProductPrice"></strong><span>pagamento único</span></p>
+      </div>
+    </div>
 
     <form class="form" id="checkoutForm" novalidate>
       <div class="field" id="field-nome">
@@ -2048,8 +2091,6 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       <span class="addon-state">Toque para adicionar</span>
     </label>
 
-    <div class="summary" id="summary"></div>
-
     <div class="pay-head">
       <h4 class="pay-title">Forma de pagamento</h4>
       <p class="pay-sub">Escolha como quer pagar.</p>
@@ -2107,6 +2148,8 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       </div>
     </div>
 
+    <div class="summary" id="summary"></div>
+
     <div class="seals">
       <span class="seal"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2E7CF6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra segura</span>
       <span class="seal"><img class="brand-icon" src="data:image/webp;base64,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" alt="" width="16" height="16"><span class="pix">Pix</span> aprovado na hora</span>
@@ -2114,8 +2157,9 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       <span class="seal"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2E7CF6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>7 dias de garantia</span>
     </div>
 
-    <button class="btn btn-green btn-finalize" type="button" id="finalizeBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Finalizar compra</button>
-    <p class="checkout-micro">Pagamento único · Sem mensalidade · Acesso imediato</p>
+    <button class="btn btn-green btn-finalize" type="button" id="finalizeBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Concluir meu pedido</button>
+    <div class="checkout-assurances" aria-label="Condições da compra"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pagamento único</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Sem mensalidade</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg>7 dias de garantia</span></div>
+    <p class="checkout-delivery-note">Após a confirmação do pagamento, as instruções de acesso chegam no e-mail informado.</p>
 
     <div class="demo-state" id="demoState">
       <h4 id="demoTitle">Checkout em configuração</h4>
@@ -2195,7 +2239,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     if(!currentPlan) return;
     renderInstallments();
     var total = currentTotal();
-    var html = '<p class="summary-title">Resumo do pedido</p>' +
+    var html = '<p class="summary-title">Seu pedido</p>' +
       '<div class="row"><span>' + currentPlan.name + '</span><span>' + brl(currentPlan.price) + '</span></div>';
     ADDONS.forEach(function(a){
       var check = document.getElementById("check-" + a.id);
@@ -2210,7 +2254,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     }else{
       note = "Pagamento único no Pix, aprovação imediata.";
     }
-    html += '<div class="row total"><span>Total</span><span>' + brl(total) + '</span></div>' +
+    html += '<div class="row total"><span>Total a pagar</span><span>' + brl(total) + '</span></div>' +
       '<p class="summary-note">' + note + '</p>';
     summary.innerHTML = html;
   }
@@ -2264,10 +2308,19 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     currentPlan = PLANS[planKey];
     currentPlanKey = planKey;
     pixelTrack("InitiateCheckout", {content_name: currentPlan.name, content_ids: ["webmuse-" + planKey], content_type: "product", currency: "BRL", value: currentPlan.price, num_items: 1});
-    planLine.innerHTML = "<b>" + currentPlan.name + "</b> · " + brl(currentPlan.price) + " · pagamento único";
+    planLine.textContent = currentPlan.name;
+    document.getElementById("checkoutProductPrice").textContent = brl(currentPlan.price);
+    document.getElementById("checkoutProductDetail").textContent = planKey === "premium"
+      ? "Método completo, templates e bônus inclusos."
+      : "Do primeiro comando ao seu site publicado.";
+    var productThumb = document.getElementById("checkoutProductThumb");
+    var heroThumb = document.querySelector(".hero-img");
+    if(heroThumb) productThumb.src = heroThumb.currentSrc || heroThumb.src;
+    productThumb.alt = currentPlan.name + " — kit digital para criar sites";
     demoState.classList.remove("show");
     renderSummary();
     overlay.classList.add("open");
+    document.querySelector("#checkoutOverlay .modal").scrollTop = 0;
     startCheckoutTimer();
     document.body.style.overflow = "hidden";
     modalOpen = true;
