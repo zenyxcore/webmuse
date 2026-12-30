@@ -2,18 +2,19 @@
 // Fonte da verdade é a API ValidaPay: só notifica com status PAID conferido
 // no detalhe da cobrança, nunca pelo payload recebido.
 const crypto = require('crypto');
+const { validapayConfig } = require('./_validapay');
 const { sanitizeUtms, metadataUtms } = require('./_utm');
 
 const notified = globalThis.__webmuseNotified || (globalThis.__webmuseNotified = new Set());
 
-async function token() {
+async function token(config) {
   const body = new URLSearchParams({
     grant_type: 'client_credentials',
-    client_id: process.env.VALIDAPAY_CLIENT_ID || '',
-    client_secret: process.env.VALIDAPAY_CLIENT_SECRET || '',
+    client_id: config.clientId || '',
+    client_secret: config.clientSecret || '',
     scope: 'charges/read'
   });
-  const r = await fetch('https://oauth2.validapay.com.br/auth/token', {
+  const r = await fetch(config.oauthUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
@@ -24,9 +25,9 @@ async function token() {
   return d.access_token;
 }
 
-async function chargeDetail(chargeId) {
-  const t = await token();
-  const r = await fetch('https://api.validapay.com.br/v1/charges/' + encodeURIComponent(chargeId), {
+async function chargeDetail(chargeId, config) {
+  const t = await token(config);
+  const r = await fetch(config.apiUrl + '/v1/charges/' + encodeURIComponent(chargeId), {
     headers: { Authorization: 'Bearer ' + t },
     signal: AbortSignal.timeout(4000)
   });
@@ -44,7 +45,7 @@ function money(value) {
   return Number.isFinite(n) ? 'R$ ' + n.toFixed(2).replace('.', ',') : 'valor não informado';
 }
 
-async function sendTelegram(charge, utm) {
+async function sendTelegram(charge, utm, sandbox) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return false;
@@ -53,11 +54,12 @@ async function sendTelegram(charge, utm) {
   const methodLabel = method.includes('PIX') ? 'Pix' : method.includes('CARD') || method.includes('CREDIT') ? 'Cartão' : 'Pagamento';
   const product = charge.description || charge.productName || charge.price?.name || 'WebMuse';
   const lines = [
-    '✅ VENDA APROVADA · WEBMUSE',
+    sandbox ? '🧪 TESTE SANDBOX · WEBMUSE' : '✅ VENDA APROVADA · WEBMUSE',
     '',
     '💰 ' + money(charge.amount) + ' no ' + methodLabel,
     '📦 ' + product
   ];
+  if (sandbox) lines.push('Teste de pagamento aprovado. Nenhuma venda real.');
   if (utm.utm_content) lines.push('🎯 Criativo: ' + utm.utm_content);
   if (utm.utm_campaign) lines.push('📣 Campanha: ' + utm.utm_campaign);
   if (utm.utm_source || utm.utm_medium) {
@@ -108,25 +110,27 @@ async function sendCapi(charge, chargeId, context, utm) {
 // Retorna {paid, notified}. Nunca lança: notificação não pode quebrar checkout.
 async function ensureSaleNotified(chargeId, context) {
   try {
-    if (!process.env.VALIDAPAY_CLIENT_ID || !process.env.VALIDAPAY_CLIENT_SECRET) {
+    const config = validapayConfig(context?.environment);
+    const notificationKey = config.environment + ':' + chargeId;
+    if (!config.clientId || !config.clientSecret) {
       return { paid: false, notified: false, error: true };
     }
-    if (!chargeId || notified.has(chargeId)) return { paid: true, notified: false, deduped: true };
-    notified.add(chargeId);
-    const charge = await chargeDetail(chargeId);
+    if (!chargeId || notified.has(notificationKey)) return { paid: true, notified: false, deduped: true };
+    notified.add(notificationKey);
+    const charge = await chargeDetail(chargeId, config);
     if (String(charge.status || '').toUpperCase() !== 'PAID') {
-      notified.delete(chargeId);
+      notified.delete(config.environment + ':' + chargeId);
       return { paid: false, notified: false };
     }
     const utm = { ...sanitizeUtms(context || {}), ...metadataUtms(charge) };
     const [telegram, capi] = await Promise.all([
-      sendTelegram(charge, utm).catch(() => false),
-      sendCapi(charge, chargeId, context, utm).catch(() => false)
+      sendTelegram(charge, utm, config.sandbox).catch(() => false),
+      config.sandbox ? Promise.resolve(false) : sendCapi(charge, chargeId, context, utm).catch(() => false)
     ]);
-    if (!telegram && !process.env.META_CAPI_TOKEN) notified.delete(chargeId);
+    if (!telegram && (config.sandbox || !process.env.META_CAPI_TOKEN)) notified.delete(config.environment + ':' + chargeId);
     return { paid: true, notified: telegram, capi };
   } catch (e) {
-    notified.delete(chargeId);
+    try { notified.delete(validapayConfig(context?.environment).environment + ':' + chargeId); } catch {}
     console.error('WebMuse sale notify:', e.message);
     return { paid: false, notified: false, error: true };
   }

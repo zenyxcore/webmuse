@@ -5,21 +5,20 @@
 // VALIDAPAY_PUBLIC_ID. Sem env, responde 503 claro e nada é cobrado.
 const { ensureSaleNotified } = require('./_notify');
 const { sanitizeUtms } = require('./_utm');
-const API_URL = 'https://api.validapay.com.br';
-const OAUTH_URL = 'https://oauth2.validapay.com.br/auth/token';
+const { validapayConfig } = require('./_validapay');
 const PLANS = { premium: 4790, basico: 2790 };
 const PLAN_NAMES = { premium: 'WebMuse Premium', basico: 'WebMuse Básico' };
 const BUMPS = { nichos: 1990, cliente: 1490 };
 const BUMP_NAMES = { nichos: 'Pacote 10 Nichos Prontos', cliente: 'Kit Cliente Fechado' };
 
-async function token(scope) {
+async function token(scope, config) {
   const body = new URLSearchParams({
     grant_type: 'client_credentials',
-    client_id: process.env.VALIDAPAY_CLIENT_ID || '',
-    client_secret: process.env.VALIDAPAY_CLIENT_SECRET || '',
+    client_id: config.clientId || '',
+    client_secret: config.clientSecret || '',
     scope
   });
-  const response = await fetch(OAUTH_URL, {
+  const response = await fetch(config.oauthUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
@@ -30,8 +29,8 @@ async function token(scope) {
   return data.access_token;
 }
 
-async function provider(path, accessToken, body) {
-  const response = await fetch(API_URL + path, {
+async function provider(path, accessToken, body, config) {
+  const response = await fetch(config.apiUrl + path, {
     method: body ? 'POST' : 'GET',
     headers: {
       Authorization: 'Bearer ' + accessToken,
@@ -46,7 +45,9 @@ async function provider(path, accessToken, body) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
 
-  if (!process.env.VALIDAPAY_CLIENT_ID || !process.env.VALIDAPAY_CLIENT_SECRET) {
+  let config;
+  try { config = validapayConfig(); } catch { return res.status(503).json({error: 'config', message: 'Ambiente de pagamento inválido.'}); }
+  if (!config.clientId || !config.clientSecret) {
     return res.status(503).json({
       error: 'config',
       message: 'O checkout está em configuração e nenhuma cobrança foi feita. Volte em instantes para concluir sua compra.'
@@ -68,7 +69,7 @@ module.exports = async (req, res) => {
       !/^\d{11}(\d{3})?$/.test(documentNumber) || !['pix', 'creditcard'].includes(method)) {
     return res.status(400).json({ error: 'dados', message: 'Confira os dados do pedido e tente de novo.' });
   }
-  if (method === 'creditcard' && (!cardToken || !deviceId || !process.env.VALIDAPAY_PUBLIC_ID)) {
+  if (method === 'creditcard' && (!cardToken || !deviceId || !config.publicId)) {
     return res.status(400).json({ error: 'cartao', message: 'O cartão está indisponível neste checkout. Você pode continuar com Pix.' });
   }
   const chosen = [...new Set(bumps.filter(bump => Object.hasOwn(BUMPS, bump)))];
@@ -96,8 +97,9 @@ module.exports = async (req, res) => {
       payload.passFeesToCustomer = false;
     }
 
-    const accessToken = await token('checkouts/write charges/read');
-    const response = await provider('/v1/charges', accessToken, payload);
+    if (method === 'pix') payload.expirationMinutes = 15;
+    const accessToken = await token('charges/write charges/read', config);
+    const response = await provider('/v1/charges', accessToken, payload, config);
     const payment = response.data;
     if (!response.ok || payment.success === false) {
       return res.status(response.ok ? 502 : response.status).json({
@@ -117,9 +119,10 @@ module.exports = async (req, res) => {
     }
     return res.status(200).json({
       chargeId,
+      environment: config.environment,
       status: finalStatus,
       amount,
-      pix: payment.pix ? { emv: payment.pix.emv || null, qrCode: payment.pix.qrCode || null } : null,
+      pix: payment.pix ? { emv: payment.pix.emv || null, qrCode: payment.pix.qrCode || null, expiresAt: payment.pix.expiresAt || payment.expiresAt || null } : null,
       utm
     });
   } catch {

@@ -1294,6 +1294,31 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 .checkout-delivery-note{font-size:11px;font-weight:400;line-height:1.6;text-align:center;color:var(--muted2);max-width:370px;margin:14px auto 0;text-wrap:balance}
 @media(max-width:360px){.checkout-product{grid-template-columns:80px minmax(0,1fr);gap:12px;padding:12px}.checkout-product__visual img{height:86px}.checkout-product__name{font-size:16px}.modal .summary{padding:16px}.modal .summary .row{gap:10px}.checkout-assurances>span{font-size:9px}}
 
+
+/* Pix: orientação curta e confirmação do pedido */
+.pay-state{padding:26px 20px;background:linear-gradient(155deg,rgba(2,89,222,.16),#0b1323 75%);border-color:rgba(72,144,255,.35);text-align:left}
+.pay-state h4{font-size:23px;letter-spacing:-.02em;line-height:1.2;text-align:center}
+.pay-state>p{line-height:1.6;text-align:center}
+.pix-instructions[hidden]{display:none!important}
+.pix-amount{text-align:center;margin:20px 0 18px}
+.pix-amount span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.pix-amount strong{font-size:34px;font-weight:900;letter-spacing:-.035em;line-height:1.2}
+.pix-steps{list-style:none;counter-reset:pix-step;display:grid;gap:13px;border:1px solid var(--line);border-radius:15px;background:rgba(0,0,0,.13);padding:17px}
+.pix-steps li{counter-increment:pix-step;display:grid;grid-template-columns:25px minmax(0,1fr);align-items:start;gap:10px;font-size:12px;color:#b8c6db;line-height:1.5}
+.pix-steps li::before{content:counter(pix-step);display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:rgba(2,89,222,.22);border:1px solid rgba(83,152,255,.3);font-size:11px;font-weight:800;color:#a9ccff}
+.pix-steps strong{display:block;color:white;font-size:13px;font-weight:700}
+.pay-state .qr-box{max-width:100%;margin:20px auto 12px}
+.pay-state .qr-box img{max-width:100%;height:auto}
+.pix-qr-hint{text-align:center;font-size:11px!important;color:var(--muted2);margin:0 0 16px}
+.pix-code-label{display:block;font-size:11px;font-weight:700;color:#b8c6db;margin-top:18px}
+.pay-state textarea{min-height:68px;max-height:110px;word-break:break-all;font-family:ui-monospace,SFMono-Regular,monospace;line-height:1.5;margin-top:7px}
+.pay-state #copyPixBtn{font-size:15px;min-height:54px;margin-top:12px}
+.pix-copy-status{font-size:11px;color:#8fe0bb;min-height:18px;line-height:1.5;margin-top:8px;text-align:center}
+.pay-state .wait{padding:13px 12px;border-radius:12px;border:1px solid rgba(46,124,246,.18);background:rgba(2,89,222,.08);font-size:12px;line-height:1.6;text-align:center}
+.pay-state .pix-completion-note{font-size:11px;line-height:1.6;color:var(--muted2);margin:13px auto 0;text-align:center;max-width:360px}
+.checkout-test-mode{display:none;text-align:center;margin:12px 0;color:#f4ca78;font-size:11px;font-weight:700}
+.checkout-test-mode.show{display:block}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/purchase-notifications.css">
@@ -2167,12 +2192,25 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     </div>
 
     <div class="pay-state" id="payState">
-      <h4 id="payTitle">Pague com Pix pra garantir seu WebMuse</h4>
-      <p id="payText">Abra o app do seu banco, escaneie o QR Code ou cole o código abaixo. Assim que confirmar, seu acesso é liberado.</p>
+      <h4 id="payTitle">Seu Pix está pronto</h4>
+      <p id="payText">Falta só confirmar o pagamento para liberar seu acesso.</p>
+      <p class="checkout-test-mode" id="checkoutTestMode">Ambiente de teste · não faça um pagamento real.</p>
+      <div class="pix-instructions" id="pixInstructions" hidden>
+        <div class="pix-amount"><span>Valor do seu pedido</span><strong id="pixAmount"></strong></div>
+        <ol class="pix-steps" aria-label="Como pagar com Pix">
+          <li><span><strong>Copie o código abaixo.</strong>Use o botão “Copiar código Pix”.</span></li>
+          <li><span><strong>Abra o aplicativo do seu banco.</strong>Escolha Pix e depois “Pix Copia e Cola”.</span></li>
+          <li><span><strong>Cole o código e confirme.</strong>Confira o recebedor e o valor antes de pagar.</span></li>
+        </ol>
+      </div>
       <div class="qr-box" id="qrBox"><img id="qrImg" alt="QR Code Pix"><div id="qrGen"></div></div>
+      <p class="pix-qr-hint" id="pixQrHint">Em outro aparelho? Escaneie o QR Code pelo aplicativo do banco.</p>
+      <label class="pix-code-label" for="pixCode" id="pixCodeLabel">Código Pix Copia e Cola</label>
       <textarea id="pixCode" rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
       <button class="btn btn-blue" type="button" id="copyPixBtn">Copiar código Pix</button>
-      <p class="wait" id="payWait">Aguardando a confirmação do pagamento...</p>
+      <p class="pix-copy-status" id="pixCopyStatus" role="status"></p>
+      <p class="wait" id="payWait" role="status">Aguardando a confirmação do pagamento...</p>
+      <p class="pix-completion-note" id="pixCompletionNote">Você não precisa enviar comprovante. A confirmação acontece automaticamente, e as instruções de acesso chegam no seu e-mail.</p>
       <a class="btn btn-green" id="successBtn" href="https://appwebmuse.vercel.app" target="_blank" rel="noopener" style="display:none">Entrar na área de membros</a>
     </div>
   </div>
@@ -2321,6 +2359,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     renderSummary();
     overlay.classList.add("open");
     document.querySelector("#checkoutOverlay .modal").scrollTop = 0;
+    document.querySelector(".checkout-timer").style.display = "";
     startCheckoutTimer();
     document.body.style.overflow = "hidden";
     modalOpen = true;
@@ -2481,16 +2520,18 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 
 
   /* ===== Infra: pixel (via /api/config), UTM, ValidaPay, Purchase ===== */
-  var wmConfig = { pixelId: null, validapayPublicId: null };
+  var wmConfig = { pixelId: null, validapayPublicId: null, validapayEnvironment: null };
   var purchaseSent = {};
   var pollTimer = null, pollStart = 0, pedidoAtual = null, enviando = false;
 
   function pixelTrack(evento, params, eventId){
+    if(wmConfig && wmConfig.validapayEnvironment === "sandbox") return;
     if(typeof window.fbq !== "function") return;
     if(eventId) window.fbq("track", evento, params, {eventID: String(eventId)});
     else window.fbq("track", evento, params);
   }
   function initPixel(pixelId){
+    if(wmConfig.validapayEnvironment === "sandbox") return;
     if(!pixelId || window.__webmusePixel) return;
     window.__webmusePixel = true;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
@@ -2548,7 +2589,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   function mostrarSucesso(pedido){
     pararPolling();
     try{ localStorage.removeItem("webmuse_pedido_pendente"); }catch(e){}
-    if(pedido && pedido.id && !purchaseSent[pedido.id]){
+    if(pedido && pedido.id && pedido.environment !== "sandbox" && !purchaseSent[pedido.id]){
       purchaseSent[pedido.id] = true;
       try{ localStorage.setItem("webmuse_purchase_" + pedido.id, "1"); }catch(e){}
       var params = {content_name: pedido.planName, content_ids: pedido.ids, content_type: "product", currency: "BRL", value: pedido.total, num_items: pedido.ids.length};
@@ -2557,8 +2598,9 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       pixelTrack("Purchase", params, pedido.id);
     }
     demoState.classList.remove("show");
+    hidePixGuide();
     var box = document.getElementById("payState");
-    document.getElementById("payTitle").textContent = "Pagamento confirmado. Bem-vindo ao WebMuse!";
+    document.getElementById("payTitle").textContent = pedido && pedido.environment === "sandbox" ? "Teste sandbox confirmado" : "Pagamento confirmado. Bem-vindo ao WebMuse!";
     document.getElementById("payText").textContent = "Seu acesso está liberado. Entre na área de membros com o e-mail da compra (" + (pedido ? pedido.email : "") + ") e crie sua senha no primeiro acesso.";
     document.getElementById("qrBox").style.display = "none";
     document.getElementById("pixCode").style.display = "none";
@@ -2568,14 +2610,29 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     box.classList.add("show");
     box.scrollIntoView({behavior: "smooth", block: "nearest"});
   }
+  function hidePixGuide(){
+    ["pixInstructions", "pixQrHint", "pixCodeLabel", "pixCopyStatus", "pixCompletionNote", "checkoutTestMode"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(id === "pixInstructions") el.hidden = true;
+      else el.style.display = "none";
+    });
+  }
   function mostrarEsperaPix(pedido, pix){
     demoState.classList.remove("show");
+    stopCheckoutTimer();
+    document.querySelector(".checkout-timer").style.display = "none";
     var box = document.getElementById("payState");
-    document.getElementById("payTitle").textContent = "Pague com Pix pra garantir seu WebMuse";
-    document.getElementById("payText").textContent = "Abra o app do seu banco, escaneie o QR Code ou cole o código abaixo. Assim que confirmar, seu acesso é liberado aqui mesmo.";
+    var hasPix = pedido.metodo === "pix" && Boolean(pix && (pix.emv || pix.qrCode));
+    hidePixGuide();
+    document.getElementById("pixInstructions").hidden = !hasPix;
+    document.getElementById("pixAmount").textContent = brl(pedido.total);
+    document.getElementById("payTitle").textContent = hasPix ? "Seu Pix está pronto" : (pedido.metodo === "cartao" ? "Pagamento em análise" : "Preparando seu pagamento");
+    document.getElementById("payText").textContent = hasPix ? "Falta só confirmar o pagamento para liberar seu acesso." : "Estamos acompanhando seu pedido. A confirmação aparecerá aqui.";
+    document.getElementById("pixCompletionNote").style.display = hasPix ? "" : "none";
+    document.getElementById("checkoutTestMode").style.display = pedido.environment === "sandbox" ? "block" : "none";
     document.getElementById("successBtn").style.display = "none";
     document.getElementById("payWait").style.display = "";
-    document.getElementById("payWait").textContent = "Aguardando a confirmação do pagamento...";
+    document.getElementById("payWait").textContent = "Aguardando a confirmação do pagamento. Você não precisa atualizar a página.";
     var emv = pix && pix.emv, qr = pix && pix.qrCode;
     var img = document.getElementById("qrImg"), gen = document.getElementById("qrGen");
     gen.innerHTML = "";
@@ -2589,20 +2646,36 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     } else {
       document.getElementById("qrBox").style.display = "none";
     }
+    document.getElementById("pixQrHint").style.display = (qr || emv && typeof window.QRCode === "function") ? "" : "none";
     var codeEl = document.getElementById("pixCode");
     codeEl.style.display = emv ? "" : "none";
+    document.getElementById("pixCodeLabel").style.display = emv ? "" : "none";
     codeEl.value = emv || "";
     document.getElementById("copyPixBtn").style.display = emv ? "" : "none";
+    document.getElementById("copyPixBtn").textContent = "Copiar código Pix";
+    document.getElementById("pixCopyStatus").style.display = emv ? "" : "none";
+    document.getElementById("pixCopyStatus").textContent = "";
     box.classList.add("show");
-    box.scrollIntoView({behavior: "smooth", block: "nearest"});
+    box.scrollIntoView({behavior: "smooth", block: "start"});
     iniciarPolling();
   }
   document.getElementById("copyPixBtn").addEventListener("click", function(){
     var codeEl = document.getElementById("pixCode"), btn = this;
-    function ok(){ btn.textContent = "Código copiado"; setTimeout(function(){ btn.textContent = "Copiar código Pix"; }, 3000); }
+    var feedback = document.getElementById("pixCopyStatus");
+    if(!codeEl.value) return;
+    function ok(){
+      btn.textContent = "Código copiado ✓";
+      feedback.textContent = "Agora abra o banco e cole em Pix Copia e Cola.";
+      setTimeout(function(){ btn.textContent = "Copiar código Pix"; }, 3000);
+    }
+    function fallback(){
+      codeEl.focus(); codeEl.select();
+      try { if(document.execCommand("copy")) { ok(); return; } } catch(e){}
+      feedback.textContent = "Selecione e copie o código acima para colar no aplicativo do banco.";
+    }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(codeEl.value).then(ok).catch(function(){ codeEl.select(); document.execCommand("copy"); ok(); });
-    } else { codeEl.select(); document.execCommand("copy"); ok(); }
+      navigator.clipboard.writeText(codeEl.value).then(ok).catch(fallback);
+    } else { fallback(); }
   });
   function pararPolling(){ if(pollTimer){ clearTimeout(pollTimer); pollTimer = null; } }
   function iniciarPolling(){
@@ -2675,16 +2748,17 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   })();
 
   function tokenizarCartao(nome, email, cpfDigits){
+    var providerBase = wmConfig.validapayEnvironment === "sandbox" ? "https://sandbox.validapay.com.br" : "https://api.validapay.com.br";
     var publicId = wmConfig.validapayPublicId;
     if(!publicId) return Promise.reject(new Error("sem public id"));
     var exp = cardExpiry.value.trim().split("/");
     var expiration = exp[0] + "/20" + exp[1];
-    return fetch("https://api.validapay.com.br/v1/payment-sessions", {
+    return fetch(providerBase + "/v1/payment-sessions", {
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({publicId: publicId})
     }).then(function(r){ return r.json(); }).then(function(session){
       var deviceId = session && session.fingerprint && session.fingerprint.dfpId;
-      return fetch("https://api.validapay.com.br/v1/payment-sessions/payment-methods", {
+      return fetch(providerBase + "/v1/payment-sessions/payment-methods", {
         method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
           publicId: publicId,
@@ -2739,6 +2813,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       var d = resp.dados || {};
       if(resp.ok && d.chargeId){
         pedido.id = d.chargeId;
+        pedido.environment = d.environment || wmConfig.validapayEnvironment;
         pedidoAtual = pedido;
         pollStart = Date.now();
         var st = String(d.status || "").toUpperCase();

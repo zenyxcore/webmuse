@@ -1,3 +1,4 @@
+const { validapayConfig } = require('./_validapay');
 // Webhook ValidaPay WebMuse: cadastrar https://webmusebr.vercel.app/api/webhook
 // no painel Integração > Webhooks, evento payment.success.
 // O secret da criação vai na env VALIDAPAY_WEBHOOK_SECRET (Production).
@@ -25,7 +26,9 @@ module.exports = async (req, res) => {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const raw = Buffer.concat(chunks).toString('utf8');
-  const secret = process.env.VALIDAPAY_WEBHOOK_SECRET;
+  let config;
+  try { config = validapayConfig(); } catch { return res.status(503).json({error: 'config'}); }
+  const secret = config.webhookSecret;
   if (secret && !validSignature(raw, req.headers['x-webhook-signature'], secret)) {
     return res.status(401).json({ error: 'signature' });
   }

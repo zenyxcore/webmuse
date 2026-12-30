@@ -1,24 +1,28 @@
+const { validapayConfig } = require('./_validapay');
 const { ensureSaleNotified } = require('./_notify');
 const { sanitizeUtms } = require('./_utm');
 
 module.exports = async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({error: 'method'});
+  res.setHeader('Cache-Control', 'no-store');
   const id = String((req.query && req.query.id) || '');
   if (!/^cha_[\w-]+$/.test(id)) return res.status(400).json({ error: 'id' });
-  if (!process.env.VALIDAPAY_CLIENT_ID || !process.env.VALIDAPAY_CLIENT_SECRET) return res.status(503).json({ error: 'config' });
   try {
+    const config = validapayConfig();
+    if (!config.clientId || !config.clientSecret) return res.status(503).json({ error: 'config' });
     const body = new URLSearchParams({
       grant_type: 'client_credentials',
-      client_id: process.env.VALIDAPAY_CLIENT_ID || '',
-      client_secret: process.env.VALIDAPAY_CLIENT_SECRET || '',
+      client_id: config.clientId || '',
+      client_secret: config.clientSecret || '',
       scope: 'charges/read'
     });
-    const tr = await fetch('https://oauth2.validapay.com.br/auth/token', {
-      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body
+    const tr = await fetch(config.oauthUrl, {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body, signal: AbortSignal.timeout(6000)
     });
     const td = await tr.json().catch(() => ({}));
     if (!td.access_token) return res.status(502).json({ error: 'auth' });
-    const r = await fetch('https://api.validapay.com.br/v1/charges/' + encodeURIComponent(id) + '/status', {
-      headers: { Authorization: 'Bearer ' + td.access_token }
+    const r = await fetch(config.apiUrl + '/v1/charges/' + encodeURIComponent(id) + '/status', {
+      headers: { Authorization: 'Bearer ' + td.access_token }, signal: AbortSignal.timeout(6000)
     });
     const d = await r.json().catch(() => ({}));
     const status = d.status || null;
