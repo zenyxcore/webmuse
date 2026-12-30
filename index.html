@@ -1319,6 +1319,10 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 .checkout-test-mode{display:none;text-align:center;margin:12px 0;color:#f4ca78;font-size:11px;font-weight:700}
 .checkout-test-mode.show{display:block}
 
+.pix-qr-option{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;text-align:center}
+.pix-qr-option summary{cursor:pointer;color:#a9ccff;font-size:12px;font-weight:700;line-height:1.5}
+.pix-qr-option summary:focus-visible{outline:2px solid #8fbeff;outline-offset:5px;border-radius:4px}
+.pix-qr-option .qr-box img{width:180px;height:180px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/purchase-notifications.css">
@@ -2203,12 +2207,11 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
           <li><span><strong>Cole o código e confirme.</strong>Confira o recebedor e o valor antes de pagar.</span></li>
         </ol>
       </div>
-      <div class="qr-box" id="qrBox"><img id="qrImg" alt="QR Code Pix"><div id="qrGen"></div></div>
-      <p class="pix-qr-hint" id="pixQrHint">Em outro aparelho? Escaneie o QR Code pelo aplicativo do banco.</p>
       <label class="pix-code-label" for="pixCode" id="pixCodeLabel">Código Pix Copia e Cola</label>
       <textarea id="pixCode" rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
       <button class="btn btn-blue" type="button" id="copyPixBtn">Copiar código Pix</button>
       <p class="pix-copy-status" id="pixCopyStatus" role="status"></p>
+      <details class="pix-qr-option" id="pixQrOption"><summary>Prefere escanear? Ver QR Code</summary><div class="qr-box" id="qrBox"><img id="qrImg" alt="QR Code Pix"><div id="qrGen"></div></div><p class="pix-qr-hint" id="pixQrHint">Em outro aparelho? Escaneie o QR Code pelo aplicativo do banco.</p></details>
       <p class="wait" id="payWait" role="status">Aguardando a confirmação do pagamento...</p>
       <p class="pix-completion-note" id="pixCompletionNote">Você não precisa enviar comprovante. A confirmação acontece automaticamente, e as instruções de acesso chegam no seu e-mail.</p>
       <a class="btn btn-green" id="successBtn" href="https://appwebmuse.vercel.app" target="_blank" rel="noopener" style="display:none">Entrar na área de membros</a>
@@ -2356,6 +2359,9 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     if(heroThumb) productThumb.src = heroThumb.currentSrc || heroThumb.src;
     productThumb.alt = currentPlan.name + " — kit digital para criar sites";
     demoState.classList.remove("show");
+    document.getElementById("payState").classList.remove("show");
+    document.getElementById("finalizeBtn").style.display = "";
+    hidePixGuide();
     renderSummary();
     overlay.classList.add("open");
     document.querySelector("#checkoutOverlay .modal").scrollTop = 0;
@@ -2599,6 +2605,9 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     }
     demoState.classList.remove("show");
     hidePixGuide();
+    stopCheckoutTimer();
+    document.querySelector(".checkout-timer").style.display = "none";
+    document.getElementById("finalizeBtn").style.display = "none";
     var box = document.getElementById("payState");
     document.getElementById("payTitle").textContent = pedido && pedido.environment === "sandbox" ? "Teste sandbox confirmado" : "Pagamento confirmado. Bem-vindo ao WebMuse!";
     document.getElementById("payText").textContent = "Seu acesso está liberado. Entre na área de membros com o e-mail da compra (" + (pedido ? pedido.email : "") + ") e crie sua senha no primeiro acesso.";
@@ -2611,7 +2620,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     box.scrollIntoView({behavior: "smooth", block: "nearest"});
   }
   function hidePixGuide(){
-    ["pixInstructions", "pixQrHint", "pixCodeLabel", "pixCopyStatus", "pixCompletionNote", "checkoutTestMode"].forEach(function(id){
+    ["pixInstructions", "pixQrOption", "pixQrHint", "pixCodeLabel", "pixCopyStatus", "pixCompletionNote", "checkoutTestMode"].forEach(function(id){
       var el = document.getElementById(id);
       if(id === "pixInstructions") el.hidden = true;
       else el.style.display = "none";
@@ -2622,6 +2631,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
     stopCheckoutTimer();
     document.querySelector(".checkout-timer").style.display = "none";
     var box = document.getElementById("payState");
+    document.getElementById("finalizeBtn").style.display = "none";
     var hasPix = pedido.metodo === "pix" && Boolean(pix && (pix.emv || pix.qrCode));
     hidePixGuide();
     document.getElementById("pixInstructions").hidden = !hasPix;
@@ -2647,6 +2657,8 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
       document.getElementById("qrBox").style.display = "none";
     }
     document.getElementById("pixQrHint").style.display = (qr || emv && typeof window.QRCode === "function") ? "" : "none";
+    document.getElementById("pixQrOption").style.display = (qr || emv && typeof window.QRCode === "function") ? "" : "none";
+    document.getElementById("pixQrOption").open = false;
     var codeEl = document.getElementById("pixCode");
     codeEl.style.display = emv ? "" : "none";
     document.getElementById("pixCodeLabel").style.display = emv ? "" : "none";
@@ -2701,6 +2713,7 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
         if(st === "PAID"){ mostrarSucesso(pedidoAtual); return; }
         if(["FAILED","CANCELED","CANCELLED","EXPIRED","DECLINED","REFUSED"].indexOf(st) > -1){
           pararPolling();
+          document.getElementById("finalizeBtn").style.display = "";
           document.getElementById("payWait").textContent = "Este pagamento expirou ou foi cancelado. Feche e finalize de novo pra gerar um novo código, sem pagar nada a mais.";
           return;
         }

@@ -49,7 +49,7 @@ module.exports = async (req, res) => {
     const detailPayload = await detailResponse.json().catch(()=>({}));
     const detail = detailPayload.charge || detailPayload.data || detailPayload;
     if (!detailResponse.ok || !String(detail.externalId || '').startsWith('webmuse-')) return res.status(400).json({error:'not_webmuse_test_charge'});
-    const response = await fetch(config.apiUrl+'/v1/wallet/pay/'+encodeURIComponent(chargeId), {method:'POST',headers,signal:AbortSignal.timeout(6000)});
+    const response = await fetch(config.apiUrl+'/v1/wallet/pay/'+encodeURIComponent(chargeId), {method:'POST',headers,signal:AbortSignal.timeout(15000)});
     const data = await response.json().catch(()=>({}));
     return res.status(response.status).json({sandbox:true,chargeId,status:data.status || null,ok:response.ok,error:data.error?.code || null});
   } catch { return res.status(502).json({error:'sandbox_test_unavailable'}); }
