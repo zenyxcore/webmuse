@@ -36,6 +36,15 @@ async function chargeDetail(chargeId, config) {
   return d.charge || d.data || d;
 }
 
+// A ValidaPay account can send events from multiple products to this webhook.
+function isWebMuseCharge(charge) {
+  const externalId = String(charge.externalId || charge.external_id || '').trim();
+  const metadata = charge.metadata && typeof charge.metadata === 'object' ? charge.metadata : {};
+  const source = String(metadata.source || '').trim().toLowerCase();
+  return /^webmuse-\d+-[a-z0-9]+$/.test(externalId) ||
+    source === 'webmusebr.vercel.app';
+}
+
 function sha256(value) {
   return crypto.createHash('sha256').update(String(value).trim().toLowerCase()).digest('hex');
 }
@@ -119,8 +128,13 @@ async function ensureSaleNotified(chargeId, context) {
     notified.add(notificationKey);
     const charge = await chargeDetail(chargeId, config);
     if (String(charge.status || '').toUpperCase() !== 'PAID') {
-      notified.delete(config.environment + ':' + chargeId);
+      notified.delete(notificationKey);
       return { paid: false, notified: false };
+    }
+    if (!isWebMuseCharge(charge)) {
+      notified.delete(notificationKey);
+      console.warn('WebMuse ignored foreign paid charge');
+      return { paid: false, notified: false, foreign: true };
     }
     const utm = { ...sanitizeUtms(context || {}), ...metadataUtms(charge) };
     const [telegram, capi] = await Promise.all([
