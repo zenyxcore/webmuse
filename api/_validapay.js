@@ -14,4 +14,7 @@ function validapayConfig(override) {
     webhookSecret: sandbox ? (process.env.VALIDAPAY_SANDBOX_WEBHOOK_SECRET || process.env.VALIDAPAY_WEBHOOK_SECRET) : process.env.VALIDAPAY_WEBHOOK_SECRET
   };
 }
-module.exports = { validapayConfig };
+function validChargeId(id, config) {
+  return (config.sandbox ? /^(?:SANDBOX_)?cha_[\w-]+$/ : /^cha_[\w-]+$/).test(String(id || ''));
+}
+module.exports = { validapayConfig, validChargeId };

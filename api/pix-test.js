@@ -1,7 +1,7 @@
 // Rota operacional temporária: só sandbox, com chave de teste configurada no servidor.
 // Nunca paga ou simula uma cobrança de produção.
 const crypto = require('crypto');
-const { validapayConfig } = require('./_validapay');
+const { validapayConfig, validChargeId } = require('./_validapay');
 const { ensureSaleNotified } = require('./_notify');
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   const config = validapayConfig();
   if (!config.sandbox) return res.status(409).json({error: 'sandbox_only'});
   const { chargeId, action, emv } = req.body || {};
-  if ((!['find'].includes(action) && !/^cha_[\w-]+$/.test(String(chargeId || ''))) || !['pay','notify','find'].includes(action) || (action === 'find' && (typeof emv !== 'string' || emv.length < 30 || emv.length > 1000))) return res.status(400).json({error: 'invalid_test'});
+  if ((!['find'].includes(action) && !validChargeId(chargeId, config)) || !['pay','notify','find'].includes(action) || (action === 'find' && (typeof emv !== 'string' || emv.length < 30 || emv.length > 1000))) return res.status(400).json({error: 'invalid_test'});
   if (!config.clientId || !config.clientSecret) return res.status(503).json({error: 'missing_sandbox_credentials'});
   try {
     if (action === 'notify') {
@@ -34,13 +34,15 @@ module.exports = async (req, res) => {
       const data = await response.json().catch(()=>({}));
       if (!response.ok) return res.status(response.status).json({error:'sandbox_lookup',http:response.status});
       const rows = Array.isArray(data) ? data : data.data || data.charges || data.items || [];
+      const matches = [];
       for (const row of rows.slice(0,15)) {
         const rowId = row.chargeId || row.id;
-        if (!/^cha_[\w-]+$/.test(String(rowId || ''))) continue;
+        if (!validChargeId(rowId, config)) continue;
         const dr = await fetch(config.apiUrl+'/v1/charges/'+encodeURIComponent(rowId), {headers,signal:AbortSignal.timeout(4000)});
         const dp = await dr.json().catch(()=>({}));const detail = dp.charge || dp.data || dp;
-        if (dr.ok && detail.pix?.emv === emv && String(detail.externalId || '').startsWith('webmuse-') && detail.customer?.email === 'webmuse-sandbox@example.com') return res.status(200).json({chargeId:rowId,status:detail.status,sandbox:true});
+        if (dr.ok && detail.pix?.emv === emv && String(detail.externalId || '').startsWith('webmuse-') && detail.customer?.email === 'webmuse-sandbox@example.com') matches.push({chargeId:rowId,status:detail.status,createdAt:detail.createdAt || row.createdAt});
       }
+      if (matches.length) return res.status(200).json({sandbox:true,matches});
       return res.status(404).json({error:'sandbox_test_charge_not_found'});
     }
     const detailResponse = await fetch(config.apiUrl+'/v1/charges/'+encodeURIComponent(chargeId),{headers,signal:AbortSignal.timeout(6000)});

@@ -1,4 +1,4 @@
-const { validapayConfig } = require('./_validapay');
+const { validapayConfig, validChargeId } = require('./_validapay');
 const { ensureSaleNotified } = require('./_notify');
 const { sanitizeUtms } = require('./_utm');
 
@@ -6,9 +6,9 @@ module.exports = async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({error: 'method'});
   res.setHeader('Cache-Control', 'no-store');
   const id = String((req.query && req.query.id) || '');
-  if (!/^cha_[\w-]+$/.test(id)) return res.status(400).json({ error: 'id' });
   try {
     const config = validapayConfig();
+    if (!validChargeId(id, config)) return res.status(400).json({ error: 'id' });
     if (!config.clientId || !config.clientSecret) return res.status(503).json({ error: 'config' });
     const body = new URLSearchParams({
       grant_type: 'client_credentials',
