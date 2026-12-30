@@ -1223,6 +1223,42 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
 .student-proof__count strong{font-weight:800}
 @media(max-width:480px){.student-proof{gap:12px;padding:12px 16px}.student-proof__face{width:38px;height:38px}.student-proof__details{flex-direction:column;align-items:flex-start;gap:4px}.student-proof__stars{gap:3px}.student-proof__stars svg{width:14px;height:14px}.student-proof__count{border:0;padding:0;font-size:13px}}
 
+
+/* Simulador de projetos */
+.wm-sim{background:radial-gradient(ellipse at 70% 50%,rgba(2,89,222,.09),transparent 65%),var(--bg2);border-block:1px solid var(--line)}
+.wm-sim__intro{max-width:680px;margin:0 auto 28px;text-align:center}
+.wm-sim__intro h2{text-wrap:balance}
+.wm-sim__intro p:last-child{color:var(--muted);margin-top:14px;font-size:16px}
+.wm-sim__panel{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid rgba(86,145,245,.23);border-radius:26px;overflow:hidden;background:#0b111d;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.wm-sim__controls{padding:30px}
+.wm-sim__presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.wm-sim__preset{padding:9px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);transition:border-color .2s,background .2s}
+.wm-sim__preset[aria-pressed="true"]{background:rgba(2,89,222,.18);border-color:#2e7cf6;color:#dbeaff}
+.wm-sim__field+.wm-sim__field{margin-top:28px}
+.wm-sim__label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.wm-sim__label label{font-size:14px;font-weight:600;color:#c3cddd}
+.wm-sim__label output{color:white;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.wm-sim input[type="range"]{display:block;appearance:none;-webkit-appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(to right,#2e7cf6 var(--fill),#253047 var(--fill));cursor:pointer;touch-action:pan-y}
+.wm-sim input[type="range"]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:4px solid #fff;border-radius:50%;background:#0259de;box-shadow:0 0 0 5px rgba(2,89,222,.16)}
+.wm-sim input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:4px solid #fff;border-radius:50%;background:#0259de}
+.wm-sim__limits{display:flex;justify-content:space-between;font-size:11px;color:var(--muted2);margin-top:12px}
+.wm-sim__hint{font-size:12px;color:var(--muted2);margin-top:24px}
+.wm-sim__result{display:flex;flex-direction:column;justify-content:center;padding:32px;background:radial-gradient(ellipse at 90% 0,rgba(2,89,222,.24),transparent 70%),#0d1729;border-left:1px solid var(--line)}
+.wm-sim__eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#a9c9ff}
+.wm-sim__total{display:block;font-size:clamp(36px,4.4vw,54px);font-weight:900;letter-spacing:-.045em;line-height:1.15;margin-top:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wm-sim__equation{font-size:13px;color:var(--muted);margin-top:8px}
+.wm-sim__level{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#d5e5ff;margin:26px 0 12px}
+.wm-sim__level svg{width:17px;height:17px;color:#6aa4ff}
+.wm-sim__meter{height:6px;background:#253047;border-radius:99px;overflow:hidden}
+.wm-sim__meter span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0259de,#75acff);transition:width .25s ease}
+.wm-sim__steps{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted2);font-size:10px}
+.wm-sim__steps span.is-reached{color:#b6d3ff}
+.wm-sim__result .btn{margin-top:26px;max-width:none;min-height:50px;font-size:14px;padding:13px 15px}
+.wm-sim__note{font-size:11px;line-height:1.6;color:var(--muted2);max-width:760px;text-align:center;margin:18px auto 0}
+.wm-sim button:focus-visible,.wm-sim input:focus-visible{outline:2px solid #8fbeff;outline-offset:6px}
+@media(max-width:759px){.wm-sim__panel{grid-template-columns:1fr;border-radius:22px}.wm-sim__controls{padding:24px 20px}.wm-sim__result{padding:26px 20px;border-left:0;border-top:1px solid var(--line)}.wm-sim__presets{gap:6px}.wm-sim__preset{padding:9px 10px;font-size:11px}.wm-sim__total{font-size:clamp(35px,10.4vw,48px)}}
+@media(prefers-reduced-motion:reduce){.wm-sim__meter span,.wm-sim__preset{transition:none}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/purchase-notifications.css">
@@ -1448,6 +1484,48 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   <div class="wrap">
     <div class="tpl-dots" id="tplDots" role="tablist" aria-label="Posição no carrossel de templates"></div>
     <p class="tpl-note">Arraste pro lado e veja cada um. Os <b>10 templates</b> vão inclusos no Premium.</p>
+  </div>
+</section>
+
+
+<section class="wm-sim" id="simulador" aria-labelledby="wmSimTitle">
+  <div class="wrap">
+    <div class="wm-sim__intro">
+      <p class="section-label">Do projeto à proposta</p>
+      <h2 id="wmSimTitle">Quanto pode valer o seu <span class="hl">próximo site?</span></h2>
+      <p>Explore projetos de R$ 500 a R$ 3.000. Ajuste o valor por site e veja como ele se transforma em uma meta de receita.</p>
+    </div>
+    <div class="wm-sim__panel">
+      <div class="wm-sim__controls">
+        <div class="wm-sim__presets" role="group" aria-label="Cenários de exemplo">
+          <button type="button" class="wm-sim__preset" data-price="500" data-sites="1" aria-pressed="false">Primeiro projeto</button>
+          <button type="button" class="wm-sim__preset" data-price="1000" data-sites="3" aria-pressed="true">Ritmo constante</button>
+          <button type="button" class="wm-sim__preset" data-price="2000" data-sites="5" aria-pressed="false">Meta ambiciosa</button>
+        </div>
+        <div class="wm-sim__field">
+          <div class="wm-sim__label"><label for="wmSimPrice">Quanto cobrar por site</label><output id="wmSimPriceValue" for="wmSimPrice">R$ 1.000</output></div>
+          <input id="wmSimPrice" type="range" min="500" max="3000" step="100" value="1000" style="--fill:20%" aria-valuetext="1.000 reais por site">
+          <div class="wm-sim__limits" aria-hidden="true"><span>R$ 500</span><span>R$ 3.000</span></div>
+        </div>
+        <div class="wm-sim__field">
+          <div class="wm-sim__label"><label for="wmSimSites">Sites vendidos no mês</label><output id="wmSimSitesValue" for="wmSimSites">3 sites</output></div>
+          <input id="wmSimSites" type="range" min="1" max="10" step="1" value="3" style="--fill:22.222%" aria-valuetext="3 sites no mês">
+          <div class="wm-sim__limits" aria-hidden="true"><span>1 site</span><span>10 sites</span></div>
+        </div>
+        <p class="wm-sim__hint">Defina sua proposta conforme o escopo, o prazo e a complexidade de cada projeto.</p>
+      </div>
+      <div class="wm-sim__result">
+        <p class="wm-sim__eyebrow">Receita bruta simulada / mês</p>
+        <output class="wm-sim__total" id="wmSimTotal" for="wmSimPrice wmSimSites" aria-live="off">R$ 3.000</output>
+        <p class="wm-sim__equation" id="wmSimEquation">3 sites × R$ 1.000 por projeto</p>
+        <p class="wm-sim__level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span id="wmSimLevel">Meta: ritmo de vendas</span></p>
+        <div class="wm-sim__meter" role="meter" aria-label="Meta de sites no mês" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3" aria-valuetext="3 de 10 sites" id="wmSimMeter"><span id="wmSimProgress" style="width:30%"></span></div>
+        <div class="wm-sim__steps" aria-hidden="true"><span data-step="1" class="is-reached">1 projeto</span><span data-step="3" class="is-reached">3</span><span data-step="5">5</span><span data-step="10">10 projetos</span></div>
+        <a class="btn btn-blue" href="#planos">Quero aprender a criar esses sites <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <p class="wm-sim__note">Simulação ilustrativa de receita bruta, sem descontar custos, ferramentas e impostos. Os valores são exemplos de proposta, não uma tabela de mercado ou garantia de ganhos. Vendas e resultados dependem da sua execução e da demanda.</p>
+    <p id="wmSimAnnouncement" class="wm-sim__sr" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
   </div>
 </section>
 
@@ -2954,5 +3032,42 @@ footer .legal{color:var(--muted2);font-size:12.5px;max-width:520px;margin:10px a
   <p><span class="purchase-identity"><strong id="purchaseName">Rogério</strong><span class="purchase-city" id="purchaseCity"> de São Paulo</span></span><span class="purchase-proof"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></svg>Garantiu o Kit Premium</span><span class="purchase-time">Compra confirmada</span></p>
 </div>
 <script defer src="assets/purchase-notifications.js"></script>
+<script>
+
+(function(){
+  "use strict";
+  const root=document.getElementById("simulador");
+  if(!root)return;
+  const get=id=>document.getElementById(id);
+  const price=get("wmSimPrice"),sites=get("wmSimSites");
+  const presets=[...root.querySelectorAll(".wm-sim__preset")];
+  const money=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+  let announceTimer;
+  function update(announce){
+    const p=Number(price.value),n=Number(sites.value),total=p*n;
+    get("wmSimPriceValue").textContent=money.format(p);
+    get("wmSimSitesValue").textContent=n+(n===1?" site":" sites");
+    get("wmSimTotal").textContent=money.format(total);
+    get("wmSimEquation").textContent=n+(n===1?" site × ":" sites × ")+money.format(p)+" por projeto";
+    get("wmSimLevel").textContent="Meta: "+(n===1?"primeiro projeto":n<=3?"ritmo de vendas":n<=6?"carteira crescendo":"operação em escala");
+    get("wmSimProgress").style.width=(n*10)+"%";
+    get("wmSimMeter").setAttribute("aria-valuenow",String(n));
+    get("wmSimMeter").setAttribute("aria-valuetext",n+" de 10 sites");
+    price.setAttribute("aria-valuetext",money.format(p)+" por site");
+    sites.setAttribute("aria-valuetext",n+(n===1?" site no mês":" sites no mês"));
+    [price,sites].forEach(input=>input.style.setProperty("--fill",((Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min))*100)+"%"));
+    presets.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.price)===p&&Number(button.dataset.sites)===n)));
+    root.querySelectorAll("[data-step]").forEach(step=>step.classList.toggle("is-reached",Number(step.dataset.step)<=n));
+    if(announce){
+      clearTimeout(announceTimer);
+      announceTimer=setTimeout(()=>{get("wmSimAnnouncement").textContent="Receita bruta simulada: "+money.format(total)+" por mês.";},250);
+    }
+  }
+  [price,sites].forEach(input=>{input.addEventListener("input",()=>update(false));input.addEventListener("change",()=>update(true));});
+  presets.forEach(button=>button.addEventListener("click",()=>{price.value=button.dataset.price;sites.value=button.dataset.sites;update(true);}));
+  update(false);
+})();
+
+</script>
 </body>
 </html>
