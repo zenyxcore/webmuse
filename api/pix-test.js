@@ -36,7 +36,7 @@ module.exports = async (req, res) => {
       const rows = Array.isArray(data) ? data : data.data || data.charges || data.items || [];
       for (const row of rows.slice(0,15)) {
         const rowId = row.chargeId || row.id;
-        if (!/^cha_[\\w-]+$/.test(String(rowId || ''))) continue;
+        if (!/^cha_[\w-]+$/.test(String(rowId || ''))) continue;
         const dr = await fetch(config.apiUrl+'/v1/charges/'+encodeURIComponent(rowId), {headers,signal:AbortSignal.timeout(4000)});
         const dp = await dr.json().catch(()=>({}));const detail = dp.charge || dp.data || dp;
         if (dr.ok && detail.pix?.emv === emv && String(detail.externalId || '').startsWith('webmuse-') && detail.customer?.email === 'webmuse-sandbox@example.com') return res.status(200).json({chargeId:rowId,status:detail.status,sandbox:true});
